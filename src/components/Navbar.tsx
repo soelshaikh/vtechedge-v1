@@ -98,15 +98,16 @@ export default function Navbar() {
         >
           <defs>
             <linearGradient id="navWaveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#2dd4bf" />
-              <stop offset="48%" stopColor="#38bdf8" />
-              <stop offset="100%" stopColor="#34d399" />
+              <stop offset="0%" stopColor="#22c55e" />
+              <stop offset="48%" stopColor="#4ade80" />
+              <stop offset="100%" stopColor="#86efac" />
             </linearGradient>
           </defs>
           {/* Path starts at top-left (0,0) → fills down → wave bottom edge → back up left side */}
           <path
             d="M0,0 L1440,0 L1440,4 C1080,9 720,2 360,7 C180,9 0,6 0,5 Z"
             fill="url(#navWaveGrad)"
+            opacity="0.9"
           />
         </svg>
       </div>
