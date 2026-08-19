@@ -30,8 +30,8 @@ export default function ScrollProgress() {
         ref={barRef}
         className="w-full h-full origin-left"
         style={{
-          background: 'linear-gradient(90deg, #5eead4, #38bdf8, #34d399)',
-          boxShadow: '0 0 12px rgba(94,234,212,0.6)',
+          background: 'linear-gradient(90deg, #22c55e, #4ade80, #86efac)',
+          boxShadow: '0 0 12px rgba(74,222,128,0.6)',
         }}
       />
     </div>

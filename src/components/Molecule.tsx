@@ -1,10 +1,10 @@
 // Hexagonal molecule structure (e.g., a drug-like ring with functional groups)
 const atoms = [
-  { x: 120, y: 45, r: 9, color: '#2dd4bf' },   // top
-  { x: 172, y: 72, r: 7, color: '#38bdf8' },   // upper right
+  { x: 120, y: 45, r: 9, color: '#22c55e' },   // top
+  { x: 172, y: 72, r: 7, color: '#4ade80' },   // upper right
   { x: 172, y: 128, r: 8, color: '#34d399' },  // lower right
-  { x: 120, y: 155, r: 9, color: '#2dd4bf' },  // bottom
-  { x: 68, y: 128, r: 7, color: '#22d3ee' },   // lower left
+  { x: 120, y: 155, r: 9, color: '#22c55e' },  // bottom
+  { x: 68, y: 128, r: 7, color: '#4ade80' },   // lower left
   { x: 68, y: 72, r: 8, color: '#34d399' },    // upper left
   { x: 120, y: 100, r: 10, color: '#fbbf24' }, // center (active site)
 ];
@@ -25,7 +25,7 @@ export default function Molecule({ className = '' }: { className?: string }) {
           y1={atoms[a].y}
           x2={atoms[b].x}
           y2={atoms[b].y}
-          stroke="#5eead4"
+          stroke="#4ade80"
           strokeWidth="2"
           strokeLinecap="round"
           className="bond"
@@ -53,7 +53,7 @@ export default function Molecule({ className = '' }: { className?: string }) {
         cy="100"
         rx="52"
         ry="22"
-        stroke="#38bdf8"
+        stroke="#4ade80"
         strokeWidth="1.2"
         strokeDasharray="4 6"
         transform="rotate(-24 120 100)"

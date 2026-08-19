@@ -49,7 +49,7 @@ export default function ItDigital() {
                   <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-base)]/90 to-transparent" />
                   <div className="absolute bottom-3 left-4">
                     <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500/30 to-teal-500/30 backdrop-blur-sm flex items-center justify-center">
-                      <Icon className="w-5 h-5" style={{ color: '#7dd3fc' }} />
+                      <Icon className="w-5 h-5" style={{ color: '#4ade80' }} />
                     </div>
                   </div>
                 </div>
@@ -58,7 +58,7 @@ export default function ItDigital() {
                   <ul className="space-y-2">
                     {service.items.map(item => (
                       <li key={item} className="flex items-start gap-2 text-sm md:text-base" style={{ color: 'var(--text-muted)' }}>
-                        <CheckCircle2 className="w-4 h-4 mt-1 flex-shrink-0" style={{ color: '#7dd3fc' }} />{item}
+                        <CheckCircle2 className="w-4 h-4 mt-1 flex-shrink-0" style={{ color: '#4ade80' }} />{item}
                       </li>
                     ))}
                   </ul>

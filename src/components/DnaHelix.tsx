@@ -27,12 +27,12 @@ export default function DnaHelix({ className = '', rungs = 15 }: DnaHelixProps) 
     <svg viewBox="0 0 160 320" fill="none" className={`dna-float ${className}`} aria-hidden="true">
       <defs>
         <linearGradient id="strandA" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#2dd4bf" />
-          <stop offset="100%" stopColor="#38bdf8" />
+          <stop offset="0%" stopColor="#22c55e" />
+          <stop offset="100%" stopColor="#4ade80" />
         </linearGradient>
         <linearGradient id="strandB" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#38bdf8" />
-          <stop offset="100%" stopColor="#2dd4bf" />
+          <stop offset="0%" stopColor="#4ade80" />
+          <stop offset="100%" stopColor="#22c55e" />
         </linearGradient>
       </defs>
 
@@ -44,7 +44,7 @@ export default function DnaHelix({ className = '', rungs = 15 }: DnaHelixProps) 
           y1={r.y}
           x2={r.x2}
           y2={r.y}
-          stroke="#5eead4"
+          stroke="#4ade80"
           strokeWidth="2.5"
           strokeLinecap="round"
           className="dna-rung"
@@ -58,7 +58,7 @@ export default function DnaHelix({ className = '', rungs = 15 }: DnaHelixProps) 
         stroke="url(#strandA)"
         strokeWidth="4"
         strokeLinecap="round"
-        style={{ filter: 'drop-shadow(0 0 4px rgba(45,212,191,0.5))' }}
+        style={{ filter: 'drop-shadow(0 0 4px rgba(34,197,94,0.5))' }}
       />
       {/* Strand B */}
       <path
@@ -66,7 +66,7 @@ export default function DnaHelix({ className = '', rungs = 15 }: DnaHelixProps) 
         stroke="url(#strandB)"
         strokeWidth="4"
         strokeLinecap="round"
-        style={{ filter: 'drop-shadow(0 0 4px rgba(56,189,248,0.5))' }}
+        style={{ filter: 'drop-shadow(0 0 4px rgba(74,222,128,0.5))' }}
       />
     </svg>
   );
