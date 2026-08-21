@@ -18,8 +18,8 @@ export default function BackToTop() {
         visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6 pointer-events-none'
       }`}
       style={{
-        background: 'linear-gradient(135deg, #14b8a6, #0ea5e9)',
-        boxShadow: '0 0 24px rgba(20,184,166,0.35)',
+        background: 'linear-gradient(135deg, #22c55e, #4ade80)',
+        boxShadow: '0 0 24px rgba(74,222,128,0.4)',
       }}
     >
       <ArrowUp className="w-5 h-5 text-white" />

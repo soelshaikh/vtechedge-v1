@@ -8,7 +8,7 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
+    const handleScroll = () => setScrolled(window.scrollY > 60);
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -19,76 +19,113 @@ export default function Navbar() {
   }, [mobileOpen]);
 
   return (
-    <nav
-      className={`navbar fixed top-0 left-0 right-0 z-50 transition-all duration-400 ${
-        scrolled ? 'glass py-2 shadow-sm' : 'bg-transparent py-3'
-      }`}
-    >
-      {/* ── Main nav row — full width so logo sits at the left edge ── */}
-      <div className="w-full px-4 sm:px-6 lg:px-10 flex items-center gap-4">
+    <nav className="fixed top-0 left-0 right-0 z-50">
 
-        {/* LEFT: Logo */}
-        <a
-          href="#"
-          className="flex items-center gap-2 shrink-0 hover:scale-[1.02] transition-transform duration-200"
+      {/* ── Main bar → floating pill ── */}
+      <div
+        className={`transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] ${
+          scrolled
+            ? 'mx-3 sm:mx-6 lg:mx-auto lg:max-w-5xl mt-3 rounded-full'
+            : 'mx-0 mt-0'
+        }`}
+        style={
+          scrolled
+            ? {
+                background: 'var(--glass-bg)',
+                backdropFilter: 'blur(24px)',
+                WebkitBackdropFilter: 'blur(24px)',
+                border: '1px solid var(--border-card)',
+                boxShadow: '0 4px 30px rgba(0,0,0,0.35), 0 0 0 1px rgba(74,222,128,0.07)',
+              }
+            : {
+                background: 'var(--bg-base)',
+                borderBottom: '1px solid var(--border-subtle)',
+              }
+        }
+      >
+        <div
+          className={`flex items-center gap-4 transition-all duration-500 ${
+            scrolled ? 'px-5 py-2.5' : 'px-4 sm:px-6 lg:px-10 py-3'
+          }`}
         >
-          <div className="relative w-9 h-9">
-            <div className="absolute inset-0 bg-gradient-to-br from-teal-500 to-sky-400 rounded-xl rotate-45" />
-            <div className="absolute inset-0 flex items-center justify-center">
-              <Sparkles className="w-4 h-4 text-white" />
-            </div>
-          </div>
-          <span className="text-lg md:text-xl font-extrabold font-display tracking-tight leading-none">
-            <span style={{ color: 'var(--text-primary)' }}>VTECH</span>
-            <span className="text-gradient">EDGE</span>
-          </span>
-        </a>
-
-        {/* MIDDLE: Nav links */}
-        <div className="hidden lg:flex flex-1 items-center justify-center gap-0.5">
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              className="relative px-3 py-2 text-[13px] font-semibold tracking-wide whitespace-nowrap group"
-              style={{ color: 'var(--text-secondary)' }}
-            >
-              {link.name}
-              <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-gradient-to-r from-teal-500 to-sky-400 group-hover:w-4/5 transition-all duration-300" />
-            </a>
-          ))}
-        </div>
-
-        {/* RIGHT: Theme toggle + CTA */}
-        <div className="hidden lg:flex items-center gap-2 shrink-0">
-          <ThemeToggle />
+          {/* Logo */}
           <a
-            href="#contact"
-            className="px-5 py-2 text-sm font-bold rounded-full bg-gradient-to-r from-teal-500 to-sky-500 text-white hover:shadow-lg hover:shadow-sky-500/20 transition-all duration-300 hover:scale-105 whitespace-nowrap"
+            href="#"
+            className="flex items-center gap-2 shrink-0 hover:scale-[1.02] transition-transform duration-200"
           >
-            Let's Talk
+            <div className="relative w-8 h-8">
+              <div className="absolute inset-0 bg-gradient-to-br from-teal-500 to-sky-400 rounded-xl rotate-45" />
+              <div className="absolute inset-0 flex items-center justify-center">
+                <Sparkles className="w-3.5 h-3.5 text-white" />
+              </div>
+            </div>
+            <span
+              className={`font-extrabold font-display tracking-tight leading-none transition-all duration-300 ${
+                scrolled ? 'text-base' : 'text-lg md:text-xl'
+              }`}
+            >
+              <span style={{ color: 'var(--text-primary)' }}>VTECH</span>
+              <span className="text-gradient">EDGE</span>
+            </span>
           </a>
-        </div>
 
-        {/* Mobile: hamburger */}
-        <div className="flex lg:hidden items-center gap-2 ml-auto shrink-0">
-          <ThemeToggle />
-          <button
-            onClick={() => setMobileOpen(!mobileOpen)}
-            className="p-2 rounded-lg transition-colors"
-            style={{ color: 'var(--text-primary)' }}
-            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-            aria-expanded={mobileOpen}
-          >
-            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
+          {/* Nav links */}
+          <div className="hidden lg:flex flex-1 items-center justify-center gap-0.5">
+            {navLinks.map((link) => (
+              <a
+                key={link.name}
+                href={link.href}
+                className={`relative px-3 py-2 font-semibold tracking-wide whitespace-nowrap group transition-all duration-300 ${
+                  scrolled ? 'text-[12px]' : 'text-[13px]'
+                }`}
+                style={{ color: 'var(--text-secondary)' }}
+              >
+                {link.name}
+                <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-gradient-to-r from-teal-500 to-sky-400 group-hover:w-4/5 transition-all duration-300" />
+              </a>
+            ))}
+          </div>
+
+          {/* CTA */}
+          <div className="hidden lg:flex items-center gap-2 shrink-0">
+            <ThemeToggle />
+            <a
+              href="#contact"
+              className={`font-bold rounded-full bg-gradient-to-r from-teal-500 to-sky-500 text-white hover:shadow-lg hover:shadow-teal-500/25 transition-all duration-300 hover:scale-105 whitespace-nowrap ${
+                scrolled ? 'px-4 py-1.5 text-[12px]' : 'px-5 py-2 text-sm'
+              }`}
+            >
+              Let's Talk
+            </a>
+          </div>
+
+          {/* Mobile hamburger */}
+          <div className="flex lg:hidden items-center gap-2 ml-auto shrink-0">
+            <ThemeToggle />
+            <button
+              onClick={() => setMobileOpen(!mobileOpen)}
+              className="p-2 rounded-lg transition-colors"
+              style={{ color: 'var(--text-primary)' }}
+              aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={mobileOpen}
+            >
+              {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* ── Slim pharma wave — fills from top so no dark gap on scroll ── */}
-      <div aria-hidden="true" className="w-full" style={{ height: '10px', lineHeight: 0, fontSize: 0 }}>
+      {/* ── Green wave — fades out when pill appears ── */}
+      <div
+        aria-hidden="true"
+        style={{
+          height: scrolled ? 0 : 10,
+          opacity: scrolled ? 0 : 1,
+          overflow: 'hidden',
+          transition: 'height 0.45s cubic-bezier(0.4,0,0.2,1), opacity 0.3s ease',
+        }}
+      >
         <svg
-          display="block"
           width="100%"
           height="10"
           viewBox="0 0 1440 10"
@@ -103,7 +140,6 @@ export default function Navbar() {
               <stop offset="100%" stopColor="#86efac" />
             </linearGradient>
           </defs>
-          {/* Path starts at top-left (0,0) → fills down → wave bottom edge → back up left side */}
           <path
             d="M0,0 L1440,0 L1440,4 C1080,9 720,2 360,7 C180,9 0,6 0,5 Z"
             fill="url(#navWaveGrad)"

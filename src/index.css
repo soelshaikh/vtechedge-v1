@@ -153,7 +153,7 @@
 *::-webkit-scrollbar-track { background: transparent; }
 *::-webkit-scrollbar-thumb { background: var(--accent-primary); border-radius: 3px; }
 
-html { scroll-behavior: smooth; font-size: 16px; scrollbar-gutter: stable; }
+html { scroll-behavior: smooth; font-size: 16px; scrollbar-gutter: stable; background: #080808; }
 
 body {
   margin: 0;
@@ -465,6 +465,29 @@ body {
   0%, 100% { transform: translateY(0px) scale(1); }
   50% { transform: translateY(-22px) scale(1.04); }
 }
+
+/* ============ TESTIMONIAL WALL — INFINITE SCROLL COLUMNS ============ */
+@keyframes testimonialUp {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-50%); }
+}
+@keyframes testimonialDown {
+  from { transform: translateY(-50%); }
+  to   { transform: translateY(0); }
+}
+.testimonial-col-up      { animation: testimonialUp   32s linear infinite; }
+.testimonial-col-down    { animation: testimonialDown 26s linear infinite; }
+.testimonial-col-up-slow { animation: testimonialUp   42s linear infinite; }
+
+/* Pause on hover of the parent column wrapper */
+.testimonial-col-up:hover,
+.testimonial-col-down:hover,
+.testimonial-col-up-slow:hover { animation-play-state: paused; }
+
+/* ============ SCROLL BACKGROUND TRANSITION ============ */
+/* Body is transparent so the fixed ScrollBg div (z:-1) shows through
+   transparent section elements — the same technique as Nothing.tech.   */
+body { background: transparent !important; }
 
 /* ============ SCANLINE — REMOVED ============ */
 .scanline { display: none; }
