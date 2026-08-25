@@ -14,13 +14,13 @@ Today, VTechEdge is at the forefront of the AI and automation revolution. Our pr
 };
 
 export const navLinks = [
-  { name: 'Who We Are', href: '#who-we-are' },
-  { name: 'Business Solutions', href: '#business-solutions' },
-  { name: 'AI Automation', href: '#ai-automation' },
-  { name: 'Products', href: '#products' },
-  { name: 'IT & Digital', href: '#it-digital' },
-  { name: 'Healthcare', href: '#healthcare' },
-  { name: 'Startups & eCom', href: '#startups-ecom' },
+  { name: 'Who We Are', href: '/who-we-are' },
+  { name: 'Business Solutions', href: '/business-solutions' },
+  { name: 'AI Automation', href: '/ai-automation' },
+  { name: 'Products', href: '/products' },
+  { name: 'IT & Digital', href: '/it-digital' },
+  { name: 'Healthcare', href: '/healthcare' },
+  { name: 'Startups & eCom', href: '/startups-ecom' },
 ];
 
 export const heroStats = [

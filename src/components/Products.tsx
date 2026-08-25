@@ -1,5 +1,5 @@
-import { useEffect, useRef } from 'react';
-import { Pill, Shield, ShoppingCart, Bot, Baby, HeartPulse, Factory, ArrowRight, Check, Zap, Globe, Code, ExternalLink } from 'lucide-react';
+import { useState, useEffect, useRef } from 'react';
+import { Pill, Shield, ShoppingCart, Bot, Baby, HeartPulse, Factory, ArrowRight, Check, ChevronRight, ExternalLink } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import SectionHeader from './SectionHeader';
@@ -7,205 +7,163 @@ import { productImages } from '../data/images';
 
 gsap.registerPlugin(ScrollTrigger);
 
-// ===== PRODUCT DATA =====
 const products = [
   {
     name: 'ERP AI Prescription Agent',
-    shortName: 'Prescription AI',
+    shortName: 'Rx AI',
     tagline: 'AI-powered pharmacy workflow automation',
-    description: 'Intelligent prescription management with drug interaction checking, automated refill reminders, inventory forecasting, and seamless EHR integration. Our AI agents handle 80% of routine pharmacy tasks.',
+    description: 'Intelligent prescription management with drug interaction checking, automated refill reminders, inventory forecasting, and seamless EHR integration. Our AI agents handle 80% of routine pharmacy tasks — freeing your staff to focus on patient care.',
     icon: Pill,
-    color: 'from-teal-500 to-emerald-500',
-    accentText: 'accent-teal',
     badge: 'SaaS + Custom',
     image: productImages.rxPrescription,
     image2: productImages.rxDashboard,
     features: ['AI Drug Interaction Checks', 'Auto-Refill Reminders', 'Inventory Forecasting', 'EHR/EMR Integration', 'Regulatory Compliance', 'Multi-Branch Support'],
+    accent: 'rgba(74,222,128,0.15)',
+    accentBorder: 'rgba(74,222,128,0.3)',
+    accentColor: '#4ade80',
   },
   {
     name: 'Kidomon',
     shortName: 'Kidomon',
     tagline: 'Smart kids app — learn, play, grow',
-    description: 'An engaging, safe digital ecosystem for children — educational games, parental controls, screen time management, and developmental tracking. Designed with child psychologists and educators.',
+    description: 'An engaging, safe digital ecosystem for children — educational games, parental controls, screen time management, and developmental tracking. Designed with child psychologists and educators for ages 3–12.',
     icon: Baby,
-    color: 'from-amber-500 to-orange-500',
-    accentText: 'accent-amber',
     badge: 'SaaS',
     image: productImages.kidomon,
     image2: productImages.kidomonTablet,
     features: ['Educational Games', 'Parental Controls', 'Screen Time Management', 'Developmental Tracking', 'Safe Content Curation', 'Multi-Child Profiles'],
+    accent: 'rgba(251,191,36,0.15)',
+    accentBorder: 'rgba(251,191,36,0.3)',
+    accentColor: '#fbbf24',
   },
   {
     name: 'Castorika',
     shortName: 'Castorika',
-    tagline: 'Women wellness & health tracker',
-    description: 'A comprehensive women\'s health companion — cycle tracking, fertility insights, mood logging, nutrition guidance, and telehealth consultations. Built by women, for women.',
+    tagline: "Women's wellness & health tracker",
+    description: "A comprehensive women's health companion — cycle tracking, fertility insights, mood logging, nutrition guidance, and telehealth consultations. Built by women, for women, with clinical accuracy at its core.",
     icon: HeartPulse,
-    color: 'from-rose-500 to-pink-500',
-    accentText: 'accent-rose',
     badge: 'SaaS',
     image: productImages.castorika,
     image2: productImages.castorikaPhone,
     features: ['Cycle & Fertility Tracking', 'Mood & Symptom Logging', 'Nutrition Guidance', 'Telehealth Integration', 'Health Insights & Reports', 'Community Support'],
+    accent: 'rgba(251,113,133,0.15)',
+    accentBorder: 'rgba(251,113,133,0.3)',
+    accentColor: '#fb7185',
   },
   {
     name: 'Manufacturing ERP',
-    shortName: 'Manufacturing ERP',
+    shortName: 'Mfg ERP',
     tagline: 'End-to-end factory & production management',
-    description: 'Complete manufacturing resource planning — production scheduling, inventory control, quality management, supply chain visibility, and real-time shop floor analytics.',
+    description: 'Complete manufacturing resource planning — production scheduling, inventory control, quality management, supply chain visibility, and real-time shop floor analytics. Built for regulated industries.',
     icon: Factory,
-    color: 'from-sky-500 to-indigo-500',
-    accentText: 'accent-amber',
     badge: 'SaaS + Custom',
     image: productImages.mfgERP,
     image2: productImages.mfgDashboard,
     features: ['Production Scheduling', 'Inventory Control', 'Quality Management', 'Supply Chain Visibility', 'Shop Floor Analytics', 'Cost Optimization'],
+    accent: 'rgba(56,189,248,0.15)',
+    accentBorder: 'rgba(56,189,248,0.3)',
+    accentColor: '#38bdf8',
   },
   {
     name: 'VTechSecure',
     shortName: 'VTechSecure',
     tagline: 'Enterprise cybersecurity platform',
-    description: 'Healthcare-grade security suite — threat detection, compliance monitoring, data encryption, audit trails, and incident response. HIPAA, PIPEDA, and SOC2-ready out of the box.',
+    description: 'Healthcare-grade security suite — threat detection, compliance monitoring, data encryption, audit trails, and incident response. HIPAA, PIPEDA, and SOC2-ready out of the box with zero-trust architecture.',
     icon: Shield,
-    color: 'from-emerald-500 to-teal-500',
-    accentText: 'accent-teal',
     badge: 'SaaS',
     image: productImages.vtechsecure,
     image2: productImages.vtechsecure2,
     features: ['Threat Detection & Response', 'Compliance Monitoring', 'Data Encryption', 'Audit Trail Logging', 'Incident Response', 'HIPAA/SOC2 Ready'],
+    accent: 'rgba(74,222,128,0.15)',
+    accentBorder: 'rgba(74,222,128,0.3)',
+    accentColor: '#4ade80',
   },
   {
     name: 'VTechCommerce',
     shortName: 'VTechCommerce',
     tagline: 'Health-first eCommerce platform',
-    description: 'Purpose-built eCommerce for pharma, wellness, and health brands — prescription verification, subscription orders, cold-chain fulfillment, and marketplace integrations.',
+    description: 'Purpose-built eCommerce for pharma, wellness, and health brands — prescription verification, subscription orders, cold-chain fulfillment, and marketplace integrations with Amazon and Walmart.',
     icon: ShoppingCart,
-    color: 'from-violet-500 to-purple-500',
-    accentText: 'accent-rose',
     badge: 'SaaS + Custom',
     image: productImages.ecommerce,
     image2: productImages.ecommerce2,
     features: ['Rx Verification Flow', 'Subscription Orders', 'Cold-Chain Fulfillment', 'Marketplace Sync', 'Health Product Catalog', 'Patient Checkout'],
+    accent: 'rgba(167,139,250,0.15)',
+    accentBorder: 'rgba(167,139,250,0.3)',
+    accentColor: '#a78bfa',
   },
   {
-    name: 'Pharmacy Management + Scheduling',
-    shortName: 'Pharma Manager',
+    name: 'Pharmacy Management',
+    shortName: 'Pharma Mgr',
     tagline: 'Complete pharmacy operations suite',
-    description: 'All-in-one pharmacy management — dispensing workflow, patient scheduling, prescription tracking, insurance claims, staff rostering, and multi-location coordination.',
+    description: 'All-in-one pharmacy management — dispensing workflow, patient scheduling, prescription tracking, insurance claims, staff rostering, and multi-location coordination from a single dashboard.',
     icon: Bot,
-    color: 'from-cyan-500 to-teal-500',
-    accentText: 'accent-teal',
     badge: 'SaaS + Custom',
     image: productImages.pharmaMgmt,
     image2: productImages.pharmaScheduling,
     features: ['Dispensing Workflow', 'Patient Scheduling', 'Rx Tracking', 'Insurance Claims', 'Staff Rostering', 'Multi-Location Sync'],
+    accent: 'rgba(34,211,238,0.15)',
+    accentBorder: 'rgba(34,211,238,0.3)',
+    accentColor: '#22d3ee',
   },
 ];
 
-function ProductCard({ product, i }: { product: typeof products[0]; i: number }) {
-  const cardRef = useRef<HTMLDivElement>(null);
-  const imgRef = useRef<HTMLDivElement>(null);
-  const isWide = i === 0; // Featured product — spans 2 cols
-
-  useEffect(() => {
-    const el = cardRef.current;
-    if (!el) return;
-    gsap.fromTo(
-      el,
-      { y: 70, opacity: 0, scale: 0.92 },
-      { y: 0, opacity: 1, scale: 1, duration: 0.8, delay: i * 0.12, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 80%', toggleActions: 'play none none none' } }
-    );
-    // Image parallax on hover
-    el.addEventListener('mouseenter', () => {
-      if (imgRef.current) gsap.to(imgRef.current.querySelector('img'), { scale: 1.08, duration: 0.6, ease: 'power2.out' });
-    });
-    el.addEventListener('mouseleave', () => {
-      if (imgRef.current) gsap.to(imgRef.current.querySelector('img'), { scale: 1, duration: 0.6, ease: 'power2.out' });
-    });
-  }, [i]);
-
-  return (
-    <div
-      ref={cardRef}
-      className={`glass-card rounded-2xl overflow-hidden group hover:-translate-y-1 transition-transform duration-300 ${isWide ? 'md:col-span-2' : ''}`}
-      style={{ perspective: '1200px' }}
-    >
-      {/* Image section */}
-      <div ref={imgRef} className={`relative overflow-hidden ${isWide ? 'h-64 md:h-80' : 'h-52'}`}>
-        <img src={product.image} alt={product.name} className="w-full h-full object-cover" />
-        {/* Gradient overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-base)] via-[var(--bg-base)]/30 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-r from-transparent to-[var(--bg-base)]/40" />
-
-        {/* Floating icon + badge */}
-        <div className="absolute top-4 left-4 flex items-center gap-3">
-          <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${product.color} flex items-center justify-center shadow-lg backdrop-blur-sm`}>
-            <product.icon className="w-6 h-6 text-white" />
-          </div>
-          <span className="px-3 py-1 rounded-full text-xs font-bold text-white backdrop-blur-sm" style={{ background: 'rgba(4,26,38,0.65)' }}>
-            {product.badge}
-          </span>
-        </div>
-
-        {/* Product name overlay */}
-        <div className="absolute bottom-4 left-4 right-4">
-          <h3 className={`font-extrabold font-display tracking-tight ${isWide ? 'text-2xl md:text-3xl' : 'text-xl'} leading-tight`} style={{ color: '#ecfeff' }}>
-            {product.name}
-          </h3>
-          <p className="text-sm mt-1 font-medium" style={{ color: 'rgba(163,188,196,0.8)' }}>{product.tagline}</p>
-        </div>
-      </div>
-
-      {/* Content */}
-      <div className="p-6">
-        <p className="text-sm md:text-base leading-relaxed mb-5" style={{ color: 'var(--text-muted)' }}>{product.description}</p>
-
-        {/* Features grid */}
-        <div className="grid grid-cols-2 gap-2 mb-5">
-          {product.features.map(f => (
-            <div key={f} className="flex items-center gap-1.5 text-xs md:text-sm" style={{ color: 'var(--text-secondary)' }}>
-              <Check className={`w-3.5 h-3.5 flex-shrink-0 ${product.accentText}`} />
-              <span className="truncate">{f}</span>
-            </div>
-          ))}
-        </div>
-
-        {/* CTA */}
-        <a href="#contact" className="inline-flex items-center gap-2 text-sm font-bold group/link" style={{ color: 'var(--accent-primary)' }}>
-          Request a Demo
-          <ArrowRight className="w-4 h-4 transition-transform group-hover/link:translate-x-1" />
-        </a>
-      </div>
-    </div>
-  );
-}
-
 export default function Products() {
+  const [active, setActive] = useState(0);
   const sectionRef = useRef<HTMLElement>(null);
-  const badgeRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const ctaRef = useRef<HTMLDivElement>(null);
+  const detailRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
+  const imgRef = useRef<HTMLDivElement>(null);
 
+  const current = products[active];
+  const ActiveIcon = current.icon;
+
+  // Scroll entrance
   useEffect(() => {
     const ctx = gsap.context(() => {
-      badgeRefs.current.forEach((el, i) => {
-        if (!el) return;
-        gsap.fromTo(el, { y: 30, opacity: 0, scale: 0.82 }, { y: 0, opacity: 1, scale: 1, duration: 0.55, delay: i * 0.08, ease: 'back.out(1.8)', scrollTrigger: { trigger: sectionRef.current, start: 'top 80%', toggleActions: 'play none none none' } });
-      });
-      if (ctaRef.current) {
-        gsap.fromTo(ctaRef.current, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: ctaRef.current, start: 'top 85%', toggleActions: 'play none none none' } });
+      if (listRef.current) {
+        gsap.fromTo(listRef.current,
+          { x: -40, opacity: 0 },
+          { x: 0, opacity: 1, duration: 0.9, ease: 'power3.out',
+            scrollTrigger: { trigger: sectionRef.current, start: 'top 70%', toggleActions: 'play none none none' } }
+        );
+      }
+      if (detailRef.current) {
+        gsap.fromTo(detailRef.current,
+          { x: 40, opacity: 0 },
+          { x: 0, opacity: 1, duration: 0.9, delay: 0.15, ease: 'power3.out',
+            scrollTrigger: { trigger: sectionRef.current, start: 'top 70%', toggleActions: 'play none none none' } }
+        );
       }
     }, sectionRef);
     return () => ctx.revert();
   }, []);
 
-  const featured = products[0];
-  const rest = products.slice(1);
+  const handleSelect = (i: number) => {
+    if (i === active) return;
+    const el = detailRef.current;
+    if (el) {
+      gsap.to(el, {
+        opacity: 0, y: 10, duration: 0.18,
+        onComplete: () => {
+          setActive(i);
+          gsap.fromTo(el, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.32, ease: 'power2.out' });
+        },
+      });
+    } else {
+      setActive(i);
+    }
+  };
 
   return (
     <section ref={sectionRef} id="products" className="relative py-24 px-4 sm:px-6 lg:px-8 overflow-hidden">
-      <div className="absolute inset-0 opacity-5">
-        <div className="absolute top-1/4 left-1/4 w-[600px] h-[600px] bg-teal-500 rounded-full blur-[150px]" />
-        <div className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-sky-500 rounded-full blur-[140px]" />
+
+      {/* Ambient glow */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute top-0 right-0 w-[600px] h-[600px] rounded-full blur-[160px]"
+          style={{ background: `radial-gradient(circle, ${current.accent} 0%, transparent 70%)`, transition: 'background 0.6s ease' }} />
+        <div className="absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full blur-[120px]"
+          style={{ background: 'rgba(74,222,128,0.04)' }} />
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto">
@@ -218,54 +176,254 @@ export default function Products() {
               <span className="text-gradient">SaaS Products</span>
             </>
           }
-          subtitle="Built by VTechEdge — deployed worldwide. Each product is available as a ready-to-use SaaS platform with full customization for your unique needs."
+          subtitle="Built by VTechEdge — deployed worldwide. Each product ships as a ready-to-use SaaS platform with full customization for your unique needs."
         />
 
-        {/* Featured Product — ERP AI Prescription Agent */}
-        <div className="mb-10">
-          <div className="flex items-center gap-3 mb-6">
-            <Zap className="w-6 h-6 accent-teal" />
-            <span className="text-sm font-semibold tracking-[0.3em] uppercase accent-teal">Featured Product</span>
-          </div>
-          <ProductCard product={featured} i={0} />
-        </div>
+        <div className="flex flex-col lg:grid lg:grid-cols-[300px_1fr] xl:grid-cols-[340px_1fr] gap-6 lg:gap-10 items-start">
 
-        {/* Tech badges */}
-        <div className="flex flex-wrap justify-center gap-3 mb-10">
-          {['Cloud SaaS', 'Customizable', 'HIPAA Compliant', 'AI-Powered', 'Multi-Tenant', 'API-First', 'Healthcare-Grade'].map((b, i) => (
-            <div ref={el => { badgeRefs.current[i] = el; }} key={b} className="capsule" style={{ padding: '0.5rem 1rem' }}>
-              <Code className="w-3.5 h-3.5 mr-2 accent-teal" />
-              {b}
+          {/* ── Left: Product selector ── */}
+          <div ref={listRef}>
+
+            {/* Mobile: horizontal scroll tabs */}
+            <div className="lg:hidden flex gap-2 overflow-x-auto pb-3 scrollbar-hide snap-x">
+              {products.map((p, i) => {
+                const Icon = p.icon;
+                const isActive = i === active;
+                return (
+                  <button
+                    key={p.shortName}
+                    onClick={() => handleSelect(i)}
+                    className="flex-shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-bold transition-all duration-200 snap-start"
+                    style={{
+                      background: isActive ? p.accent : 'var(--glass-card-bg)',
+                      border: `1px solid ${isActive ? p.accentBorder : 'var(--border-card)'}`,
+                      color: isActive ? p.accentColor : 'var(--text-muted)',
+                    }}
+                  >
+                    <Icon className="w-4 h-4 flex-shrink-0" />
+                    <span className="whitespace-nowrap">{p.shortName}</span>
+                  </button>
+                );
+              })}
             </div>
-          ))}
-        </div>
 
-        {/* Product grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
-          {rest.map((product, i) => (
-            <ProductCard key={product.name} product={product} i={i + 1} />
-          ))}
-        </div>
+            {/* Desktop: vertical list */}
+            <div className="hidden lg:flex flex-col gap-1">
+              {/* Counter */}
+              <div className="flex items-center justify-between px-1 mb-3">
+                <span className="text-[0.62rem] font-mono font-semibold uppercase tracking-[0.25em]"
+                  style={{ color: 'var(--text-muted-2)' }}>
+                  {String(active + 1).padStart(2, '0')} / {String(products.length).padStart(2, '0')}
+                </span>
+                <span className="text-[0.62rem] font-mono uppercase tracking-widest"
+                  style={{ color: 'var(--text-muted-2)' }}>
+                  Products
+                </span>
+              </div>
 
-        {/* Bottom CTA */}
-        <div
-          ref={ctaRef}
-          className="glass rounded-3xl p-10 md:p-14 text-center medical-grid"
-          style={{ background: 'var(--glass-bg)', borderColor: 'var(--border-card-hover)' }}
-        >
-          <div className="flex justify-center mb-6">
-            <Globe className="w-12 h-12 accent-teal heartbeat" />
+              {products.map((p, i) => {
+                const Icon = p.icon;
+                const isActive = i === active;
+                return (
+                  <button
+                    key={p.name}
+                    onClick={() => handleSelect(i)}
+                    className="w-full flex items-center gap-3.5 px-4 py-3.5 rounded-xl text-left transition-all duration-200 group cursor-pointer"
+                    style={{
+                      background: isActive ? p.accent : 'transparent',
+                      border: `1px solid ${isActive ? p.accentBorder : 'transparent'}`,
+                    }}
+                  >
+                    {/* Icon */}
+                    <div
+                      className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 transition-all duration-200"
+                      style={{
+                        background: isActive ? p.accent : 'var(--icon-bg)',
+                        border: `1px solid ${isActive ? p.accentBorder : 'transparent'}`,
+                      }}
+                    >
+                      <Icon
+                        className="w-4.5 h-4.5 transition-colors duration-200"
+                        style={{ color: isActive ? p.accentColor : 'var(--text-muted)' }}
+                      />
+                    </div>
+
+                    {/* Text */}
+                    <div className="flex-1 min-w-0">
+                      <div
+                        className="font-semibold font-display text-sm leading-tight truncate transition-colors duration-200"
+                        style={{ color: isActive ? 'var(--text-primary)' : 'var(--text-secondary)' }}
+                      >
+                        {p.shortName}
+                      </div>
+                      <div
+                        className="text-[0.65rem] mt-0.5 truncate transition-colors duration-200"
+                        style={{ color: isActive ? p.accentColor : 'var(--text-muted-2)', opacity: isActive ? 1 : 0.7 }}
+                      >
+                        {p.tagline}
+                      </div>
+                    </div>
+
+                    <ChevronRight
+                      className="w-3.5 h-3.5 flex-shrink-0 transition-all duration-200"
+                      style={{
+                        color: isActive ? p.accentColor : 'var(--text-muted-2)',
+                        transform: isActive ? 'translateX(2px)' : 'translateX(0)',
+                        opacity: isActive ? 1 : 0.4,
+                      }}
+                    />
+                  </button>
+                );
+              })}
+
+              {/* Bottom CTA */}
+              <div
+                className="mt-4 p-4 rounded-xl text-center"
+                style={{ background: 'var(--glass-card-bg)', border: '1px solid var(--border-card)' }}
+              >
+                <p className="text-[0.65rem] mb-2" style={{ color: 'var(--text-muted)' }}>
+                  Need a custom build?
+                </p>
+                <a
+                  href="/contact"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold transition-opacity hover:opacity-70"
+                  style={{ color: '#4ade80' }}
+                >
+                  Talk to us <ExternalLink className="w-3 h-3" />
+                </a>
+              </div>
+            </div>
           </div>
-          <h3 className="text-2xl md:text-3xl font-extrabold font-display tracking-tight mb-3" style={{ color: 'var(--text-primary)' }}>
-            All Products Are <span className="text-gradient">SaaS + Customizable</span>
-          </h3>
-          <p className="max-w-2xl mx-auto text-base md:text-lg mb-6" style={{ color: 'var(--text-muted)' }}>
-            Every VTechEdge product ships as a fully functional SaaS platform with deep customization options —
-            from white-label branding to bespoke integrations with your existing systems.
-          </p>
-          <a href="#contact" className="inline-flex items-center gap-2 px-8 py-4 rounded-full font-bold text-lg text-white bg-gradient-to-r from-teal-500 to-sky-500 hover:shadow-xl hover:shadow-sky-500/20 transition-all duration-300 hover:scale-105">
-            Discuss Your Custom Build <ExternalLink className="w-5 h-5" />
-          </a>
+
+          {/* ── Right: Detail panel ── */}
+          <div ref={detailRef} className="lg:sticky lg:top-28">
+            <div
+              className="rounded-2xl overflow-hidden"
+              style={{
+                background: 'var(--glass-card-bg)',
+                border: `1px solid ${current.accentBorder}`,
+                boxShadow: `0 0 40px ${current.accent}, var(--glow-card)`,
+                transition: 'border-color 0.4s ease, box-shadow 0.4s ease',
+              }}
+            >
+              {/* Hero image */}
+              <div ref={imgRef} className="relative overflow-hidden" style={{ height: '240px' }}>
+                {current.image ? (
+                  <img
+                    src={current.image}
+                    alt={current.name}
+                    className="w-full h-full object-cover object-top transition-transform duration-700"
+                  />
+                ) : (
+                  <div
+                    className="w-full h-full flex items-center justify-center"
+                    style={{ background: `linear-gradient(135deg, ${current.accent}, rgba(0,0,0,0.3))` }}
+                  >
+                    <ActiveIcon className="w-20 h-20 opacity-20" style={{ color: current.accentColor }} />
+                  </div>
+                )}
+
+                {/* Gradient overlay */}
+                <div className="absolute inset-0"
+                  style={{ background: 'linear-gradient(to top, var(--glass-card-bg) 0%, rgba(0,0,0,0.15) 60%, transparent 100%)' }} />
+
+                {/* Badge top-right */}
+                <div className="absolute top-4 right-4">
+                  <span
+                    className="px-3 py-1 rounded-full text-[0.62rem] font-bold font-mono uppercase tracking-widest backdrop-blur-sm"
+                    style={{
+                      background: 'rgba(0,0,0,0.55)',
+                      border: `1px solid ${current.accentBorder}`,
+                      color: current.accentColor,
+                    }}
+                  >
+                    {current.badge}
+                  </span>
+                </div>
+
+                {/* Product number bottom-left */}
+                <div className="absolute bottom-4 left-5">
+                  <span
+                    className="font-mono text-[0.62rem] font-bold tracking-widest"
+                    style={{ color: 'rgba(255,255,255,0.3)' }}
+                  >
+                    {String(active + 1).padStart(2, '0')} / {String(products.length).padStart(2, '0')}
+                  </span>
+                </div>
+              </div>
+
+              {/* Content */}
+              <div className="p-7 md:p-8">
+
+                {/* Icon + Name row */}
+                <div className="flex items-start gap-4 mb-4">
+                  <div
+                    className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0"
+                    style={{ background: current.accent, border: `1px solid ${current.accentBorder}` }}
+                  >
+                    <ActiveIcon className="w-6 h-6" style={{ color: current.accentColor }} />
+                  </div>
+                  <div>
+                    <h3
+                      className="text-xl md:text-2xl font-bold font-display tracking-tight leading-tight"
+                      style={{ color: 'var(--text-primary)' }}
+                    >
+                      {current.name}
+                    </h3>
+                    <p className="text-sm mt-0.5" style={{ color: current.accentColor }}>
+                      {current.tagline}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Divider */}
+                <div className="mb-5" style={{ height: '1px', background: 'var(--border-subtle)' }} />
+
+                {/* Description */}
+                <p className="text-sm md:text-base leading-relaxed mb-6" style={{ color: 'var(--text-muted)' }}>
+                  {current.description}
+                </p>
+
+                {/* Features */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-7">
+                  {current.features.map(f => (
+                    <div key={f} className="flex items-center gap-2.5">
+                      <div
+                        className="w-5 h-5 rounded-md flex items-center justify-center flex-shrink-0"
+                        style={{ background: current.accent }}
+                      >
+                        <Check className="w-3 h-3" style={{ color: current.accentColor }} />
+                      </div>
+                      <span className="text-sm" style={{ color: 'var(--text-secondary)' }}>{f}</span>
+                    </div>
+                  ))}
+                </div>
+
+                {/* CTA */}
+                <div className="flex items-center gap-4 pt-5" style={{ borderTop: '1px solid var(--border-subtle)' }}>
+                  <a
+                    href="/contact"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-bold text-sm transition-all duration-200 hover:opacity-90 hover:scale-[1.03]"
+                    style={{
+                      background: current.accentColor,
+                      color: '#000',
+                    }}
+                  >
+                    Request a Demo
+                    <ArrowRight className="w-4 h-4" />
+                  </a>
+                  <a
+                    href="/contact"
+                    className="text-sm font-semibold transition-opacity hover:opacity-60"
+                    style={{ color: 'var(--text-muted)' }}
+                  >
+                    Learn more →
+                  </a>
+                </div>
+              </div>
+            </div>
+
+          </div>
         </div>
       </div>
     </section>

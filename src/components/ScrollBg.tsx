@@ -1,79 +1,48 @@
 import { useEffect, useRef } from 'react';
+import { useLocation } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useTheme } from '../context/ThemeContext';
 
 gsap.registerPlugin(ScrollTrigger);
 
-/* ── Section colors ──────────────────────────────────────────────────────
-   Dark mode: clearly distinct dark tones — vivid enough to feel like the
-   Nothing.tech scroll effect while keeping the premium black aesthetic.
-   Light mode: matching clean tints.
-   ──────────────────────────────────────────────────────────────────────── */
 const DARK: Record<string, string> = {
-  hero:         '#080808',   // NVIDIA base black
-  whoWeAre:     '#0d2016',   // dark forest green   — clearly greenish
-  biz:          '#0a0e28',   // dark midnight blue  — clearly bluish
-  ai:           '#020202',   // near-pure black      — dramatic depth
-  products:     '#0a1e0c',   // botanical green
-  itDigital:    '#06081e',   // deep navy
-  healthcare:   '#031e0c',   // medicinal green     — richest green
-  startups:     '#1e1408',   // warm amber-black    — clearly warm
-  timeline:     '#080808',   // back to base
-  testimonials: '#0d2016',   // trust green
-  cta:          '#021a08',   // deepest green call-to-action
-};
-
-const LIGHT: Record<string, string> = {
-  hero:         '#ffffff',
-  whoWeAre:     '#f0fdf4',
-  biz:          '#eff6ff',
-  ai:           '#f8fafc',
-  products:     '#f0fdf4',
-  itDigital:    '#eff6ff',
-  healthcare:   '#ecfdf5',
-  startups:     '#fffbeb',
-  timeline:     '#f8fafc',
-  testimonials: '#f0fdf4',
-  cta:          '#ecfdf5',
+  hero:         '#0f1525',   // dark navy — premium first impression
+  whoWeAre:     '#0d2016',
+  biz:          '#0a0e28',
+  ai:           '#050e06',   // very dark green-black (contrast with hero)
+  products:     '#0a1e0c',
+  itDigital:    '#06081e',
+  healthcare:   '#031e0c',
+  startups:     '#1e1408',
+  timeline:     '#0a0a0a',
+  testimonials: '#0d2016',
+  cta:          '#021a08',
 };
 
 export default function ScrollBg() {
   const bgRef = useRef<HTMLDivElement>(null);
-  const { theme } = useTheme();
+  const { pathname } = useLocation();
 
   useEffect(() => {
     const el = bgRef.current;
     if (!el) return;
 
-    const palette = theme === 'light' ? LIGHT : DARK;
-
-    /* Snap to initial hero color right away */
-    gsap.set(el, { backgroundColor: palette.hero });
-
     const sections = document.querySelectorAll<HTMLElement>('[data-bg-key]');
     const triggers: ScrollTrigger[] = [];
 
+    // Set initial color from first section on this page
+    const firstKey = sections[0]?.dataset.bgKey ?? 'hero';
+    gsap.set(el, { backgroundColor: DARK[firstKey] ?? DARK.hero });
+
     sections.forEach(section => {
-      const key = section.dataset.bgKey ?? '';
-      const color = palette[key];
+      const color = DARK[section.dataset.bgKey ?? ''];
       if (!color) return;
 
       const animate = () =>
-        gsap.to(el, {
-          backgroundColor: color,
-          duration: 1.0,
-          ease: 'power2.inOut',
-          overwrite: 'auto',
-        });
+        gsap.to(el, { backgroundColor: color, duration: 1.0, ease: 'power2.inOut', overwrite: 'auto' });
 
       triggers.push(
-        ScrollTrigger.create({
-          trigger: section,
-          start: 'top 60%',
-          onEnter: animate,
-          onEnterBack: animate,
-        })
+        ScrollTrigger.create({ trigger: section, start: 'top 60%', onEnter: animate, onEnterBack: animate })
       );
     });
 
@@ -81,16 +50,77 @@ export default function ScrollBg() {
       triggers.forEach(t => t.kill());
       gsap.killTweensOf(el);
     };
-  }, [theme]);
+  }, [pathname]);
 
-  /*  z-index: -1  → sits above body canvas, below ParticleBackground (z-0)
-      Transparent sections in <main z-10> will show this div's colour.    */
   return (
     <div
       ref={bgRef}
       aria-hidden="true"
       className="fixed inset-0 pointer-events-none"
       style={{ zIndex: -1 }}
-    />
+    >
+      {/* ── Dot-grid texture (Nothing.tech style) ── */}
+      <div
+        className="absolute inset-0"
+        style={{
+          backgroundImage: 'radial-gradient(circle, rgba(74,222,128,0.12) 1px, transparent 1px)',
+          backgroundSize: '28px 28px',
+        }}
+      />
+
+      {/* ── Slow-drifting ambient glow blobs ── */}
+      <div
+        className="absolute rounded-full"
+        style={{
+          width: '70vw',
+          height: '70vw',
+          maxWidth: '900px',
+          maxHeight: '900px',
+          top: '-15%',
+          left: '-20%',
+          background: 'radial-gradient(circle, rgba(34,197,94,0.08) 0%, transparent 65%)',
+          animation: 'bgOrb1 22s ease-in-out infinite',
+          willChange: 'transform',
+        }}
+      />
+      <div
+        className="absolute rounded-full"
+        style={{
+          width: '60vw',
+          height: '60vw',
+          maxWidth: '760px',
+          maxHeight: '760px',
+          bottom: '-10%',
+          right: '-15%',
+          background: 'radial-gradient(circle, rgba(34,197,94,0.06) 0%, transparent 65%)',
+          animation: 'bgOrb2 28s ease-in-out infinite',
+          willChange: 'transform',
+        }}
+      />
+      <div
+        className="absolute rounded-full"
+        style={{
+          width: '40vw',
+          height: '40vw',
+          maxWidth: '520px',
+          maxHeight: '520px',
+          top: '40%',
+          left: '45%',
+          background: 'radial-gradient(circle, rgba(74,222,128,0.03) 0%, transparent 65%)',
+          animation: 'bgOrb3 35s ease-in-out infinite',
+          willChange: 'transform',
+        }}
+      />
+
+      {/* ── Edge vignette — adds depth ── */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(ellipse 80% 80% at 50% 50%, transparent 55%, rgba(0,0,0,0.55) 100%)',
+          pointerEvents: 'none',
+        }}
+      />
+    </div>
   );
 }

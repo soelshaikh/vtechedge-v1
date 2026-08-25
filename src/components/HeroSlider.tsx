@@ -129,7 +129,7 @@ export default function HeroSlider() {
           y: 0,
           duration: 0.9,
           ease: 'power3.out',
-          scrollTrigger: { trigger: sectionRef.current, start: 'top 88%', once: true },
+          scrollTrigger: { trigger: sectionRef.current, start: 'top bottom', once: true },
         }
       );
     }, sectionRef);
@@ -145,7 +145,14 @@ export default function HeroSlider() {
   const translateX = cardWidthPx > 0 ? -(current * (cardWidthPx + GAP_PX)) : 0;
 
   return (
-    <div ref={sectionRef} className="py-14 px-4 sm:px-6 lg:px-8">
+    <div
+      ref={sectionRef}
+      className="py-14 px-4 sm:px-6 lg:px-8 relative"
+      style={{
+        background: 'radial-gradient(ellipse 80% 100% at 30% 50%, rgba(0,80,40,0.72) 0%, rgba(0,30,15,0.6) 45%, rgba(2,8,14,0.85) 100%)',
+        borderTop: '1px solid rgba(74,222,128,0.15)',
+      }}
+    >
       <div className="max-w-7xl mx-auto">
 
         {/* ── Header row ── */}

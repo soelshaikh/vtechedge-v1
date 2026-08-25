@@ -76,84 +76,126 @@
   --bolt-glow: rgba(74, 222, 128, 0.38);
 }
 
-/* ============ LIGHT THEME — CLEAN CLINICAL WHITE ============ */
-.light {
-  --bg-base: #ffffff;
-  --bg-elevated: #f8fafc;
+/* ============ LIGHT SECTIONS — 35% visual balance ============
+   Applied via class="section-light" on section wrapper divs.
+   Overrides CSS variables so all child components adapt automatically.
+   ================================================================ */
+.section-light {
+  --bg-base: #f5f5f0;
   --bg-card: #ffffff;
-  --bg-card-hover: #ffffff;
-
-  --border-subtle: rgba(15, 23, 42, 0.07);
-  --border-card: rgba(15, 23, 42, 0.09);
-  --border-card-hover: rgba(22, 163, 74, 0.4);
-
-  --text-primary: #0f172a;
-  --text-secondary: #1e3a5f;
-  --text-muted: #475569;
-  --text-muted-2: #94a3b8;
-
-  --glow-card: 0 1px 4px rgba(0, 0, 0, 0.06), 0 4px 16px rgba(0, 0, 0, 0.05);
-  --glow-card-hover: 0 6px 28px rgba(22, 163, 74, 0.12), 0 2px 8px rgba(0, 0, 0, 0.06);
-
-  --tag-bg: rgba(22, 163, 74, 0.07);
-  --tag-border: rgba(22, 163, 74, 0.22);
-  --tag-text: #16a34a;
-
-  --icon-bg: rgba(22, 163, 74, 0.09);
-  --input-bg: #ffffff;
-  --input-border: rgba(15, 23, 42, 0.12);
-  --input-focus-border: rgba(22, 163, 74, 0.45);
-
-  --section-dot: rgba(15, 23, 42, 0.12);
-  --section-dot-active: #16a34a;
-  --grid-line: rgba(22, 163, 74, 0.05);
-  --hover-highlight: rgba(22, 163, 74, 0.04);
-
-  --orb-opacity-1: 0.055;
-  --orb-opacity-2: 0.04;
-  --orb-opacity-3: 0.028;
-
-  --gradient-text: linear-gradient(135deg, #16a34a, #15803d, #166534);
-  --gradient-brand: linear-gradient(135deg, #16a34a, #22c55e, #15803d);
-  --gradient-bg: linear-gradient(160deg, #f8fafc 0%, #f0fdf4 50%, #f0fdf4 100%);
-
-  --glass-bg: rgba(255, 255, 255, 0.94);
+  --text-primary: #0a0a0a;
+  --text-secondary: #1a2e1a;
+  --text-muted: #4a5568;
+  --text-muted-2: #718096;
+  --glass-bg: rgba(255,255,255,0.92);
   --glass-card-bg: #ffffff;
-  --shadow-glow: rgba(22, 163, 74, 0.07);
-
+  --border-subtle: rgba(10,10,10,0.08);
+  --border-card: rgba(10,10,10,0.1);
+  --border-card-hover: rgba(22,163,74,0.45);
+  --glow-card: 0 1px 4px rgba(0,0,0,0.06), 0 4px 20px rgba(0,0,0,0.05);
+  --glow-card-hover: 0 8px 32px rgba(22,163,74,0.12), 0 2px 8px rgba(0,0,0,0.05);
+  --tag-bg: rgba(22,163,74,0.08);
+  --tag-border: rgba(22,163,74,0.25);
+  --tag-text: #15803d;
+  --icon-bg: rgba(22,163,74,0.1);
+  --input-bg: #ffffff;
+  --input-border: rgba(10,10,10,0.12);
+  --input-focus-border: rgba(22,163,74,0.5);
+  --section-dot: rgba(10,10,10,0.14);
+  --section-dot-active: #16a34a;
+  --hover-highlight: rgba(22,163,74,0.05);
   --accent-primary: #16a34a;
   --accent-secondary: #15803d;
-  --accent-tertiary: #166534;
-  --accent-ai: #65a30d;
-  --accent-health: #16a34a;
-  --accent-startup: #e11d48;
-
+  --gradient-text: linear-gradient(135deg,#16a34a,#15803d,#166534);
   --ecg-color: #16a34a;
-  --ecg-glow: rgba(22, 163, 74, 0.4);
-  --bolt-color: #16a34a;
-  --bolt-glow: rgba(22, 163, 74, 0.35);
+  --ecg-glow: rgba(22,163,74,0.35);
+
+  /* Flat color + dot grid + two ambient orbs — all as background layers */
+  background-color: #f5f5f0;
+  background-image:
+    radial-gradient(circle, rgba(22,163,74,0.28) 1.5px, transparent 1.5px),
+    radial-gradient(ellipse 70% 55% at 12% 20%, rgba(34,197,94,0.12) 0%, transparent 100%),
+    radial-gradient(ellipse 60% 65% at 88% 78%, rgba(34,197,94,0.09) 0%, transparent 100%);
+  background-size: 26px 26px, 100% 100%, 100% 100%;
+  position: relative;
 }
 
-/* Light-theme: ensure Tailwind green 400-level colors hit readable 700-level */
-.light .text-teal-400 { color: #16a34a; }
-.light .text-sky-400  { color: #15803d; }
-.light .text-cyan-400 { color: #65a30d; }
-.light .text-emerald-400 { color: #15803d; }
-.light .text-rose-400 { color: #e11d48; }
-.light .text-violet-400 { color: #7c3aed; }
-.light .text-amber-400 { color: #b45309; }
-.light .bg-teal-400 { background: #22c55e; }
-.light .bg-sky-400  { background: #16a34a; }
-.light .bg-rose-400 { background: #fb7185; }
-.light .bg-emerald-400 { background: #10b981; }
+/* Edge vignette on light sections */
+.section-light::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(ellipse 80% 80% at 50% 50%, transparent 45%, rgba(0,0,0,0.13) 100%);
+}
+
+/* Grain texture on light sections for depth */
+.section-light::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/feTurbulence%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 300px 300px;
+}
+
+/* Light section text-gradient override */
+.section-light .text-gradient {
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glass cards on light sections get clean white shadow */
+.section-light .glass-card:not(.flip-card-front):not(.flip-card-back):hover {
+  box-shadow: 0 12px 40px rgba(22,163,74,0.12), 0 4px 12px rgba(0,0,0,0.06);
+}
 
 /* ============ BASE ============ */
+
+/* Global grain — adds analogue texture/depth to dark sections */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/feTurbulence%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 300px 300px;
+}
+
+/* ── Solid button tokens — no gradients ── */
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.75rem 1.75rem; border-radius: 9999px;
+  background: #4ade80; color: #080808;
+  font-weight: 700; font-size: 0.9rem;
+  transition: background 0.18s, transform 0.18s;
+  border: none; cursor: pointer;
+}
+.btn-primary:hover { background: #86efac; transform: scale(1.04); }
+
+.btn-outline {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.75rem 1.75rem; border-radius: 9999px;
+  background: transparent; color: var(--text-primary);
+  font-weight: 700; font-size: 0.9rem;
+  transition: background 0.18s, border-color 0.18s, transform 0.18s;
+  border: 1px solid var(--border-card-hover); cursor: pointer;
+}
+.btn-outline:hover { background: rgba(74,222,128,0.06); transform: scale(1.04); }
+
 * { scrollbar-width: thin; scrollbar-color: var(--accent-primary) transparent; }
 *::-webkit-scrollbar { width: 5px; }
 *::-webkit-scrollbar-track { background: transparent; }
 *::-webkit-scrollbar-thumb { background: var(--accent-primary); border-radius: 3px; }
 
-html { scroll-behavior: smooth; font-size: 16px; scrollbar-gutter: stable; background: #080808; }
+html { scroll-behavior: smooth; font-size: 16px; scrollbar-gutter: stable; background: #0f1525; }
 
 body {
   margin: 0;
@@ -209,24 +251,9 @@ body {
 }
 
 /* Light mode: true white cards with subtle shadow */
-.light .glass-card {
-  background: #ffffff;
-  border-color: rgba(15, 23, 42, 0.09);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 4px 16px rgba(0, 0, 0, 0.05);
-}
-.light .glass-card:hover {
-  border-color: rgba(13, 148, 136, 0.35);
-  box-shadow: 0 4px 24px rgba(13, 148, 136, 0.1), 0 2px 8px rgba(0, 0, 0, 0.06);
-}
-.light .glass {
-  background: rgba(255, 255, 255, 0.96);
-  border-color: rgba(15, 23, 42, 0.08);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-}
 
 /* ============ TEXT ============ */
-.glow-text { text-shadow: 0 0 40px rgba(94, 234, 212, 0.22), 0 0 80px rgba(94, 234, 212, 0.1); }
-.light .glow-text { text-shadow: 0 0 30px rgba(13, 148, 136, 0.18), 0 0 60px rgba(2, 132, 199, 0.08); }
+.glow-text { text-shadow: 0 0 40px rgba(74, 222, 128, 0.18), 0 0 80px rgba(34, 197, 94, 0.08); }
 
 .text-gradient {
   background: var(--gradient-text);
@@ -466,23 +493,56 @@ body {
   50% { transform: translateY(-22px) scale(1.04); }
 }
 
-/* ============ TESTIMONIAL WALL — INFINITE SCROLL COLUMNS ============ */
-@keyframes testimonialUp {
-  from { transform: translateY(0); }
-  to   { transform: translateY(-50%); }
+/* Typewriter cursor blink */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
 }
-@keyframes testimonialDown {
-  from { transform: translateY(-50%); }
-  to   { transform: translateY(0); }
-}
-.testimonial-col-up      { animation: testimonialUp   32s linear infinite; }
-.testimonial-col-down    { animation: testimonialDown 26s linear infinite; }
-.testimonial-col-up-slow { animation: testimonialUp   42s linear infinite; }
 
-/* Pause on hover of the parent column wrapper */
-.testimonial-col-up:hover,
-.testimonial-col-down:hover,
-.testimonial-col-up-slow:hover { animation-play-state: paused; }
+/* ============ SCROLL-BG AMBIENT ORBS ============ */
+@keyframes bgOrb1 {
+  0%,  100% { transform: translate(0px,   0px)  scale(1);   }
+  30%       { transform: translate(90px, -70px)  scale(1.12); }
+  65%       { transform: translate(-50px, 90px)  scale(0.9);  }
+}
+@keyframes bgOrb2 {
+  0%,  100% { transform: translate(0px,   0px)  scale(1);   }
+  35%       { transform: translate(-90px, 50px)  scale(1.08); }
+  70%       { transform: translate(70px, -90px)  scale(0.92); }
+}
+@keyframes bgOrb3 {
+  0%,  100% { transform: translate(0px,   0px)  scale(1);   }
+  40%       { transform: translate(-60px,-60px)  scale(1.15); }
+  80%       { transform: translate(80px,  50px)  scale(0.88); }
+}
+
+/* ============ FLOATING LET'S TALK BUTTON ============ */
+@keyframes ltPing {
+  0%   { transform: scale(1); opacity: 0.55; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+@keyframes ltSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ============ TESTIMONIAL WALL — INFINITE SCROLL ROWS ============ */
+@keyframes testimonialLeft {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes testimonialRight {
+  from { transform: translateX(-50%); }
+  to   { transform: translateX(0); }
+}
+.testimonial-row-left      { animation: testimonialLeft  32s linear infinite; }
+.testimonial-row-right     { animation: testimonialRight 26s linear infinite; }
+.testimonial-row-left-slow { animation: testimonialLeft  42s linear infinite; }
+
+/* Pause on hover */
+.testimonial-row-left:hover,
+.testimonial-row-right:hover,
+.testimonial-row-left-slow:hover { animation-play-state: paused; }
 
 /* ============ SCROLL BACKGROUND TRANSITION ============ */
 /* Body is transparent so the fixed ScrollBg div (z:-1) shows through

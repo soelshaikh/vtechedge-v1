@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { ArrowRight, Sparkles, Mail, Building2, MessageSquare } from 'lucide-react';
+import { ArrowRight, Sparkles, Mail, Building2, MessageSquare, ArrowRight as Arrow } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { contact, blog } from '../data/content';
@@ -35,7 +35,7 @@ export default function Cta() {
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto">
-        {/* Blog */}
+        {/* Blog — Story Flow Diagram */}
         <SectionHeader
           eyebrow="Insights"
           accent="emerald"
@@ -45,31 +45,174 @@ export default function Cta() {
               <span className="text-gradient">Leadership</span>
             </>
           }
-          className="mb-10"
+          className="mb-12"
         />
-        <div className="text-center mb-16">
-          <div className="grid md:grid-cols-3 gap-6">
+
+        <div className="mb-20">
+          {/* ── Step connector bar (desktop) ── */}
+          <div className="hidden md:flex items-center mb-10 px-2">
             {blog.posts.map((post, i) => (
-              <div key={post.title} className="glass-card rounded-2xl overflow-hidden text-left hover:-translate-y-1 transition-transform duration-300 cursor-pointer group">
-                <div className="relative h-40 overflow-hidden">
-                  <img
-                    src={[images.robotHand, images.labWhiteboard, images.onlineShopping][i]}
-                    alt={post.title}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-base)]/85 to-transparent" />
-                  <span className="absolute top-3 left-3 text-xs font-semibold px-2.5 py-1 rounded-full backdrop-blur-sm" style={{ color: 'var(--tag-text)', background: 'var(--glass-bg)' }}>{post.category}</span>
-                </div>
-                <div className="p-6">
-                  <h4 className="font-bold text-lg mb-2 leading-snug" style={{ color: 'var(--text-primary)' }}>{post.title}</h4>
-                  <div className="flex items-center gap-2 text-xs" style={{ color: 'var(--text-muted-2)' }}>
-                    <span>{post.date}</span>
-                    <span>•</span>
-                    <span>5 min read</span>
+              <div key={post.category} className="flex items-center flex-1 last:flex-none">
+                {/* Node */}
+                <div className="flex flex-col items-center gap-2 flex-shrink-0">
+                  <div
+                    className="w-11 h-11 rounded-full flex items-center justify-center font-black font-mono text-sm z-10 relative"
+                    style={{
+                      background: 'linear-gradient(135deg,#22c55e,#4ade80)',
+                      color: '#000',
+                      boxShadow: '0 0 24px rgba(74,222,128,0.45)',
+                    }}
+                  >
+                    {String(i + 1).padStart(2, '0')}
                   </div>
+                  <span
+                    className="text-[0.6rem] font-bold uppercase tracking-[0.2em] whitespace-nowrap"
+                    style={{ color: 'var(--accent-primary)' }}
+                  >
+                    {post.category}
+                  </span>
                 </div>
+                {/* Connector line */}
+                {i < blog.posts.length - 1 && (
+                  <div className="flex-1 flex items-center mx-3 mt-[-18px]">
+                    <div
+                      className="flex-1 h-[2px] rounded-full"
+                      style={{ background: 'linear-gradient(90deg, #4ade80, rgba(74,222,128,0.2))' }}
+                    />
+                    <Arrow className="w-3.5 h-3.5 flex-shrink-0 -ml-1" style={{ color: 'rgba(74,222,128,0.4)' }} />
+                  </div>
+                )}
               </div>
             ))}
+          </div>
+
+          {/* ── Magazine editorial cards ── */}
+          <div className="grid md:grid-cols-[1.6fr_1fr] gap-4 items-stretch">
+
+            {/* Featured card — large left */}
+            {(() => {
+              const post = blog.posts[0];
+              return (
+                <div
+                  className="relative group cursor-pointer rounded-3xl overflow-hidden"
+                  style={{ minHeight: '460px' }}
+                >
+                  <img
+                    src={images.robotHand}
+                    alt={post.title}
+                    className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                  />
+                  {/* Dark gradient overlay */}
+                  <div className="absolute inset-0" style={{ background: 'linear-gradient(160deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.72) 60%, rgba(0,0,0,0.92) 100%)' }} />
+                  {/* Green corner glow */}
+                  <div className="absolute top-0 right-0 w-40 h-40 rounded-full blur-[80px]" style={{ background: 'rgba(74,222,128,0.18)' }} />
+
+                  {/* Content */}
+                  <div className="absolute inset-0 flex flex-col justify-between p-7 md:p-9">
+                    {/* Top row */}
+                    <div className="flex items-start justify-between">
+                      <span
+                        className="text-[0.6rem] font-bold uppercase tracking-[0.22em] px-3 py-1.5 rounded-full backdrop-blur-sm"
+                        style={{ background: 'rgba(74,222,128,0.18)', border: '1px solid rgba(74,222,128,0.35)', color: '#4ade80' }}
+                      >
+                        {post.category}
+                      </span>
+                      <span
+                        className="font-black font-mono text-5xl md:text-6xl leading-none select-none"
+                        style={{ color: 'rgba(74,222,128,0.12)' }}
+                      >
+                        01
+                      </span>
+                    </div>
+
+                    {/* Bottom content */}
+                    <div>
+                      <h4
+                        className="font-extrabold font-display text-2xl md:text-3xl leading-tight mb-4 text-white"
+                      >
+                        {post.title}
+                      </h4>
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-2 text-xs" style={{ color: 'rgba(255,255,255,0.45)' }}>
+                          <span>{post.date}</span><span>·</span><span>5 min read</span>
+                        </div>
+                        <span
+                          className="flex items-center gap-2 text-sm font-bold px-4 py-2 rounded-full transition-all duration-300 group-hover:gap-3"
+                          style={{ background: 'rgba(74,222,128,0.15)', border: '1px solid rgba(74,222,128,0.4)', color: '#4ade80' }}
+                        >
+                          Read <ArrowRight className="w-3.5 h-3.5" />
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Hover border glow */}
+                  <div className="absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-400 pointer-events-none"
+                    style={{ boxShadow: 'inset 0 0 0 1.5px rgba(74,222,128,0.4)' }} />
+                </div>
+              );
+            })()}
+
+            {/* Right column — two portrait cards */}
+            <div className="flex flex-col gap-4">
+              {blog.posts.slice(1).map((post, i) => {
+                const imgs = [images.labWhiteboard, images.onlineShopping];
+                const nums = ['02', '03'];
+                return (
+                  <div
+                    key={post.title}
+                    className="relative group cursor-pointer rounded-3xl overflow-hidden flex-1"
+                    style={{ minHeight: '218px' }}
+                  >
+                    <img
+                      src={imgs[i]}
+                      alt={post.title}
+                      className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0" style={{ background: 'linear-gradient(140deg, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.65) 55%, rgba(0,0,0,0.9) 100%)' }} />
+
+                    <div className="absolute inset-0 flex flex-col justify-between p-5 md:p-6">
+                      {/* Top */}
+                      <div className="flex items-start justify-between">
+                        <span
+                          className="text-[0.55rem] font-bold uppercase tracking-[0.22em] px-2.5 py-1 rounded-full backdrop-blur-sm"
+                          style={{ background: 'rgba(74,222,128,0.18)', border: '1px solid rgba(74,222,128,0.3)', color: '#4ade80' }}
+                        >
+                          {post.category}
+                        </span>
+                        <span
+                          className="font-black font-mono text-3xl leading-none select-none"
+                          style={{ color: 'rgba(74,222,128,0.12)' }}
+                        >
+                          {nums[i]}
+                        </span>
+                      </div>
+
+                      {/* Bottom */}
+                      <div>
+                        <h4 className="font-bold text-base md:text-lg leading-snug mb-3 text-white">
+                          {post.title}
+                        </h4>
+                        <div className="flex items-center justify-between">
+                          <span className="text-[0.62rem]" style={{ color: 'rgba(255,255,255,0.4)' }}>
+                            {post.date} · 5 min read
+                          </span>
+                          <span
+                            className="flex items-center gap-1.5 text-xs font-bold transition-all duration-300 group-hover:gap-2.5"
+                            style={{ color: '#4ade80' }}
+                          >
+                            Read <ArrowRight className="w-3 h-3" />
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-400 pointer-events-none"
+                      style={{ boxShadow: 'inset 0 0 0 1.5px rgba(74,222,128,0.4)' }} />
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
 
@@ -91,7 +234,7 @@ export default function Cta() {
           <div className="lg:col-span-3">
             {submitted ? (
               <div className="glass rounded-3xl p-12 text-center">
-                <div className="w-20 h-20 rounded-full bg-gradient-to-br from-teal-500 to-sky-500 flex items-center justify-center mx-auto mb-6"><Sparkles className="w-10 h-10 text-white" /></div>
+                <div className="w-20 h-20 rounded-full bg-teal-500 flex items-center justify-center mx-auto mb-6"><Sparkles className="w-10 h-10 text-black" /></div>
                 <h3 className="text-2xl font-bold font-display mb-3" style={{ color: 'var(--text-primary)' }}>Thank You!</h3>
                 <p style={{ color: 'var(--text-muted)' }}>We've received your message and will get back to you within 24 hours.</p>
               </div>
@@ -109,7 +252,7 @@ export default function Cta() {
                   </select>
                 </div>
                 <div><label className="block text-sm font-medium mb-2" style={{ color: 'var(--text-secondary)' }}>Tell Us About Your Project</label><textarea rows={4} required value={formState.message} onChange={e => setFormState({ ...formState, message: e.target.value })} className={inputClass + " resize-none"} style={inputStyle} placeholder="Describe your project, goals, and timeline..." /></div>
-                <button type="submit" className="w-full py-4 rounded-xl bg-gradient-to-r from-teal-500 to-sky-500 text-white font-bold text-lg hover:shadow-xl hover:shadow-sky-500/20 transition-all duration-300 flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-[0.98]">Send Message <ArrowRight className="w-5 h-5" /></button>
+                <button type="submit" className="w-full py-4 rounded-xl bg-teal-500 text-black font-bold text-lg hover:bg-teal-400 transition-all duration-200 flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-[0.98]">Send Message <ArrowRight className="w-5 h-5" /></button>
               </form>
             )}
           </div>

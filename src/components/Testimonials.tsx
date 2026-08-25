@@ -82,15 +82,16 @@ const testimonials = [
   },
 ];
 
-const col1 = testimonials.slice(0, 3);
-const col2 = testimonials.slice(3, 6);
-const col3 = testimonials.slice(6, 9);
+const row1 = testimonials.slice(0, 3);
+const row2 = testimonials.slice(3, 6);
+const row3 = testimonials.slice(6, 9);
 
 function Card({ t }: { t: typeof testimonials[0] }) {
   return (
     <div
-      className="relative rounded-2xl p-5 mb-4 group cursor-default transition-all duration-300"
+      className="relative rounded-2xl p-5 mr-4 group cursor-default transition-all duration-300 flex-shrink-0"
       style={{
+        width: '340px',
         background: 'var(--glass-card-bg)',
         border: '1px solid var(--border-card)',
         boxShadow: 'var(--glow-card)',
@@ -104,12 +105,10 @@ function Card({ t }: { t: typeof testimonials[0] }) {
 
       <Quote className="w-5 h-5 mb-3 opacity-25 accent-teal" />
 
-      {/* Content */}
       <p className="text-sm leading-relaxed mb-3" style={{ color: 'var(--text-secondary)' }}>
         "{t.content}"
       </p>
 
-      {/* Metric */}
       <div
         className="inline-block px-2.5 py-0.5 rounded-full text-[0.58rem] font-bold mb-3 font-mono"
         style={{ background: 'var(--tag-bg)', border: '1px solid var(--tag-border)', color: 'var(--tag-text)' }}
@@ -117,14 +116,12 @@ function Card({ t }: { t: typeof testimonials[0] }) {
         ↑ {t.metric}
       </div>
 
-      {/* Stars */}
       <div className="flex gap-0.5 mb-3">
         {Array.from({ length: 5 }).map((_, i) => (
           <Star key={i} className="w-3 h-3 fill-amber-400 text-amber-400" />
         ))}
       </div>
 
-      {/* Author */}
       <div className="flex items-center gap-2.5">
         {t.avatar ? (
           <img
@@ -149,7 +146,6 @@ function Card({ t }: { t: typeof testimonials[0] }) {
             {t.role}
           </div>
         </div>
-        {/* Industry badge */}
         <div
           className="ml-auto shrink-0 px-2 py-0.5 rounded-full text-[0.55rem] font-semibold"
           style={{ background: 'var(--tag-bg)', border: '1px solid var(--tag-border)', color: 'var(--tag-text)' }}
@@ -158,7 +154,6 @@ function Card({ t }: { t: typeof testimonials[0] }) {
         </div>
       </div>
 
-      {/* Hover glow */}
       <div
         className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
         style={{ boxShadow: 'inset 0 0 0 1px rgba(74,222,128,0.2)' }}
@@ -167,21 +162,20 @@ function Card({ t }: { t: typeof testimonials[0] }) {
   );
 }
 
-const MASK = 'linear-gradient(to bottom, transparent, black 14%, black 86%, transparent)';
+const MASK = 'linear-gradient(to right, transparent, black 8%, black 92%, transparent)';
 
-interface ColProps {
+interface RowProps {
   cards: typeof testimonials;
   animClass: string;
-  className?: string;
 }
 
-function ScrollCol({ cards, animClass, className = '' }: ColProps) {
+function ScrollRow({ cards, animClass }: RowProps) {
   return (
     <div
-      className={`flex-1 overflow-hidden ${className}`}
+      className="overflow-hidden mb-4"
       style={{ maskImage: MASK, WebkitMaskImage: MASK }}
     >
-      <div className={animClass}>
+      <div className={`flex ${animClass}`} style={{ width: 'max-content' }}>
         {[...cards, ...cards].map((t, i) => (
           <Card key={`${t.name}-${i}`} t={t} />
         ))}
@@ -209,8 +203,8 @@ export default function Testimonials() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="relative py-24 px-4 sm:px-6 lg:px-8 overflow-hidden">
-      <div className="max-w-7xl mx-auto">
+    <section ref={sectionRef} className="relative py-24 overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="Client Stories"
           accent="emerald"
@@ -222,13 +216,13 @@ export default function Testimonials() {
           }
           subtitle="Real results from healthcare leaders, founders, and enterprises who trusted VTechEdge."
         />
+      </div>
 
-        {/* ── Wall of Love — 3 auto-scrolling columns ── */}
-        <div className="flex gap-4 sm:gap-5" style={{ height: '580px' }}>
-          <ScrollCol cards={col1} animClass="testimonial-col-up" />
-          <ScrollCol cards={col2} animClass="testimonial-col-down" className="hidden sm:block" />
-          <ScrollCol cards={col3} animClass="testimonial-col-up-slow" className="hidden lg:block" />
-        </div>
+      {/* Rows scroll edge-to-edge, outside the max-width container */}
+      <div>
+        <ScrollRow cards={row1} animClass="testimonial-row-left" />
+        <ScrollRow cards={row2} animClass="testimonial-row-right" />
+        <ScrollRow cards={row3} animClass="testimonial-row-left-slow" />
       </div>
     </section>
   );

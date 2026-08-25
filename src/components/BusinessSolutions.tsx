@@ -1,26 +1,46 @@
 import { useEffect, useRef } from 'react';
-import { Briefcase, Monitor, Building2, Palette, CheckCircle2 } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { businessSolutions } from '../data/content';
-import { images } from '../data/images';
 import SectionHeader from './SectionHeader';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const colIcons = [Briefcase, Monitor, Building2, Palette];
 const cols = Object.entries(businessSolutions.columns);
+const nums = ['01', '02', '03', '04'];
+const summaries = [
+  'We decode complexity into actionable roadmaps — strategy, compliance, and registration handled with precision for regulated industries.',
+  'Every modern business runs on technology. We make yours faster, safer, and smarter with AI-first infrastructure and cloud solutions.',
+  'Pharma, wellness, cosmetics, manufacturing — each industry has its own rules. We know them intimately and navigate them for you.',
+  'A brand is a promise. We help you craft one that resonates with your audience, converts visitors, and endures over time.',
+];
 
 export default function BusinessSolutions() {
   const sectionRef = useRef<HTMLElement>(null);
-  const colRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const rowRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const ctaRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      colRefs.current.forEach((el, i) => {
+      rowRefs.current.forEach((el, i) => {
         if (!el) return;
-        gsap.fromTo(el, { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, delay: i * 0.12, ease: 'power3.out', scrollTrigger: { trigger: sectionRef.current, start: 'top 75%', toggleActions: 'play none none none' } });
+        gsap.fromTo(
+          el,
+          { x: -50, opacity: 0 },
+          {
+            x: 0, opacity: 1, duration: 0.9, delay: i * 0.12, ease: 'power3.out',
+            scrollTrigger: { trigger: sectionRef.current, start: 'top 65%', toggleActions: 'play none none none' },
+          }
+        );
       });
+      if (ctaRef.current) {
+        gsap.fromTo(ctaRef.current,
+          { y: 30, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out',
+            scrollTrigger: { trigger: ctaRef.current, start: 'top 85%', toggleActions: 'play none none none' } }
+        );
+      }
     }, sectionRef);
     return () => ctx.revert();
   }, []);
@@ -40,58 +60,75 @@ export default function BusinessSolutions() {
           subtitle={businessSolutions.subtitle}
         />
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
-          {cols.map(([title, items], i) => {
-            const Icon = colIcons[i];
-            return (
-              <div key={title} ref={(el) => { colRefs.current[i] = el; }} className="glass-card rounded-2xl overflow-hidden group hover:-translate-y-1 transition-transform duration-300">
-                {/* Image header */}
-                <div className="relative h-32 overflow-hidden">
-                  <img src={[images.consultingTeam, images.dataCenterWoman, images.labWhiteboard, images.businessWomen][i]} alt={title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-base)]/90 to-transparent" />
-                  <div className="absolute bottom-3 left-4 flex items-center gap-2">
-                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500/30 to-teal-500/30 backdrop-blur-sm flex items-center justify-center">
-                      <Icon className="w-5 h-5 accent-amber" />
-                    </div>
-                  </div>
+        {/* Numbered editorial list */}
+        <div>
+          {cols.map(([title, items], i) => (
+            <div key={title}>
+              <div
+                ref={el => { rowRefs.current[i] = el; }}
+                className="grid grid-cols-[56px_1fr] lg:grid-cols-[96px_300px_1fr] gap-x-6 lg:gap-x-10 gap-y-4 py-10 md:py-14 items-start"
+              >
+                {/* Number */}
+                <div
+                  className="text-4xl md:text-5xl lg:text-6xl font-black font-display leading-none tabular-nums select-none pt-1"
+                  style={{ color: 'var(--accent-primary)', opacity: 0.22 }}
+                >
+                  {nums[i]}
                 </div>
-                <div className="p-6">
-                  <h3 className="font-bold text-lg mb-3 font-display tracking-tight" style={{ color: 'var(--text-primary)' }}>{title}</h3>
-                  <ul className="space-y-2">
-                    {items.map(item => (
-                      <li key={item} className="flex items-start gap-2 text-sm md:text-base" style={{ color: 'var(--text-muted)' }}>
-                        <CheckCircle2 className="w-4 h-4 mt-1 flex-shrink-0 accent-teal" />{item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            );
-          })}
-        </div>
 
-        {/* Consultation panel with image */}
-        <div className="glass rounded-3xl overflow-hidden grid lg:grid-cols-2">
-          <div className="relative min-h-64 lg:min-h-full">
-            <img src={images.officeTeam} alt="Business consultation" className="absolute inset-0 w-full h-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-r from-transparent to-[var(--bg-base)]/60" />
-            <div className="absolute bottom-6 left-6 glass rounded-xl px-4 py-3 flex items-center gap-2">
-              <Briefcase className="w-5 h-5 accent-teal" />
-              <span className="text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>Consultation-first approach</span>
-            </div>
-          </div>
-          <div className="p-8 md:p-12 medical-grid">
-            <h3 className="text-2xl md:text-3xl font-bold font-display mb-6 text-gradient tracking-tight">Business Consultation</h3>
-            <div className="space-y-6">
-              {businessSolutions.consultationDescription.split('\n\n').filter(Boolean).map((para, i) => (
-                <div key={i} className="leading-relaxed text-base" style={{ color: 'var(--text-muted)' }}>
-                  {para.split('\n').map((line, j) => (
-                    <p key={j} className={j === 0 ? 'font-semibold mb-2 text-lg' : 'mb-2'} style={{ color: j === 0 ? 'var(--text-primary)' : 'var(--text-muted)' }}>{line}</p>
+                {/* Title + editorial summary */}
+                <div className="lg:border-r lg:pr-10" style={{ borderColor: 'var(--border-subtle)' }}>
+                  <h3
+                    className="text-xl md:text-2xl font-bold font-display tracking-tight mb-3"
+                    style={{ color: 'var(--text-primary)' }}
+                  >
+                    {title}
+                  </h3>
+                  <p className="text-sm md:text-base leading-relaxed" style={{ color: 'var(--text-muted)' }}>
+                    {summaries[i]}
+                  </p>
+                </div>
+
+                {/* Service tags */}
+                <div className="col-start-2 lg:col-start-3 flex flex-wrap gap-2 pt-1">
+                  {items.map(item => (
+                    <span key={item} className="capsule text-xs md:text-sm">
+                      {item}
+                    </span>
                   ))}
                 </div>
-              ))}
+              </div>
+
+              {i < cols.length - 1 && (
+                <div className="w-full h-px" style={{ background: 'var(--border-subtle)' }} />
+              )}
             </div>
+          ))}
+        </div>
+
+        {/* CTA strip */}
+        <div
+          ref={ctaRef}
+          className="mt-16 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 px-8 py-10 rounded-2xl"
+          style={{ background: 'var(--glass-bg)', border: '1px solid var(--border-card)' }}
+        >
+          <div>
+            <h3
+              className="text-xl md:text-2xl font-bold font-display tracking-tight mb-1"
+              style={{ color: 'var(--text-primary)' }}
+            >
+              Ready to build your strategy?
+            </h3>
+            <p className="text-base" style={{ color: 'var(--text-muted)' }}>
+              Book a free consultation and get a custom roadmap in 48 hours.
+            </p>
           </div>
+          <a
+            href="#contact"
+            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-bold text-base text-black bg-teal-500 hover:bg-teal-400 transition-all duration-200 hover:scale-105 flex-shrink-0"
+          >
+            Book a Consultation <ArrowRight className="w-4 h-4" />
+          </a>
         </div>
       </div>
     </section>

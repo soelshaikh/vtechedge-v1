@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Play, Stethoscope, Pill, HeartPulse, Activity, Plus } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -6,10 +6,46 @@ import { heroStats } from '../data/content';
 import EcgLine from './EcgLine';
 import HealthTechNetwork from './HealthTechNetwork';
 import StatCounter from './StatCounter';
+import MagneticButton from './MagneticButton';
+import TiltCard from './TiltCard';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const statIcons = [Stethoscope, Pill, HeartPulse, Activity];
+
+const CYCLE_WORDS = ['Clinics', 'Pharmacies', 'Pharma Labs', 'Health Startups'];
+
+function TypewriterWord() {
+  const [index, setIndex] = useState(0);
+  const [displayed, setDisplayed] = useState('');
+  const [deleting, setDeleting] = useState(false);
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    const word = CYCLE_WORDS[index];
+    if (!deleting && displayed.length < word.length) {
+      timeoutRef.current = setTimeout(() => setDisplayed(word.slice(0, displayed.length + 1)), 75);
+    } else if (!deleting && displayed.length === word.length) {
+      timeoutRef.current = setTimeout(() => setDeleting(true), 1800);
+    } else if (deleting && displayed.length > 0) {
+      timeoutRef.current = setTimeout(() => setDisplayed(displayed.slice(0, -1)), 40);
+    } else if (deleting && displayed.length === 0) {
+      setDeleting(false);
+      setIndex(i => (i + 1) % CYCLE_WORDS.length);
+    }
+    return () => { if (timeoutRef.current) clearTimeout(timeoutRef.current); };
+  }, [displayed, deleting, index]);
+
+  return (
+    <span className="text-gradient">
+      {displayed}
+      <span
+        className="inline-block w-[3px] h-[0.85em] ml-1 align-middle rounded-sm"
+        style={{ background: 'var(--accent-primary)', animation: 'blink 1s step-end infinite' }}
+      />
+    </span>
+  );
+}
 
 export default function Hero() {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -54,12 +90,31 @@ export default function Hero() {
     return () => ctx.revert();
   }, []);
 
+  const veWatermark = `url("data:image/svg+xml,${encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="360" height="160">' +
+    '<text x="180" y="118" font-family="Arial Black,Impact,sans-serif" font-weight="900" font-size="110" fill="rgba(74,222,128,0.038)" text-anchor="middle" letter-spacing="-4">VE</text>' +
+    '</svg>'
+  )}")`;
+
   return (
     <section ref={sectionRef} className="relative min-h-screen flex flex-col justify-center overflow-hidden">
 
       {/* Ambient background layers */}
       <div className="absolute inset-0 medical-grid" style={{ opacity: 0.45 }} />
       <div className="absolute inset-0 grid-pattern" />
+
+      {/* VE brand watermark — repeating grid behind content */}
+      <div
+        className="absolute inset-0 pointer-events-none select-none"
+        style={{
+          zIndex: 1,
+          backgroundImage: veWatermark,
+          backgroundSize: '360px 160px',
+          backgroundRepeat: 'repeat',
+          maskImage: 'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.8) 15%, rgba(0,0,0,0.8) 55%, transparent 80%)',
+          WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.8) 15%, rgba(0,0,0,0.8) 55%, transparent 80%)',
+        }}
+      />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-28 lg:py-36">
 
@@ -91,11 +146,14 @@ export default function Hero() {
             {/* Headline */}
             <h1
               ref={headingRef}
-              className="font-display font-extrabold tracking-tight leading-[1.06] mb-5 text-[2.5rem] sm:text-5xl md:text-[3.4rem] lg:text-[3.8rem] xl:text-[4.2rem]"
+              className="font-sans font-extrabold tracking-tight leading-[1.12] mb-5 text-[2.6rem] sm:text-[3.2rem] md:text-[3.8rem] lg:text-[4.2rem] xl:text-[4.8rem]"
             >
-              <span style={{ color: 'var(--text-primary)' }}>Healthy Business,</span>
+              <span style={{ color: '#ffffff' }}>AI-Powered Solutions</span>
               <br />
-              <span className="text-gradient glow-text">Smart Technology</span>
+              <span style={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.6em', fontWeight: 600, letterSpacing: '0.02em' }}>
+                Built for{' '}
+              </span>
+              <TypewriterWord />
             </h1>
 
             {/* ECG accent */}
@@ -116,25 +174,29 @@ export default function Hero() {
 
             {/* CTAs */}
             <div ref={buttonsRef} className="flex flex-col sm:flex-row items-start gap-4">
-              <a
-                href="#healthcare"
-                className="group px-8 py-4 rounded-full font-bold text-base text-white bg-gradient-to-r from-teal-500 to-sky-500 hover:shadow-lg hover:shadow-sky-500/20 transition-all duration-300 flex items-center gap-2 hover:scale-[1.04]"
-              >
-                Explore Health Tech
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </a>
-              <a
-                href="#contact"
-                className="group px-8 py-4 rounded-full font-bold text-base border transition-all duration-300 flex items-center gap-2 hover:scale-[1.04]"
-                style={{
-                  color: 'var(--text-primary)',
-                  borderColor: 'var(--border-card-hover)',
-                  background: 'var(--hover-highlight)',
-                }}
-              >
-                <Play className="w-4 h-4" />
-                Schedule a Consultation
-              </a>
+              <MagneticButton>
+                <a
+                  href="/healthcare"
+                  className="group px-8 py-4 rounded-full font-bold text-base text-black bg-teal-500 hover:bg-teal-400 transition-all duration-200 flex items-center gap-2"
+                >
+                  Explore Health Tech
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </a>
+              </MagneticButton>
+              <MagneticButton>
+                <a
+                  href="/who-we-are"
+                  className="group px-8 py-4 rounded-full font-bold text-base border transition-all duration-300 flex items-center gap-2"
+                  style={{
+                    color: 'var(--text-primary)',
+                    borderColor: 'var(--border-card-hover)',
+                    background: 'var(--hover-highlight)',
+                  }}
+                >
+                  <Play className="w-4 h-4" />
+                  Schedule a Consultation
+                </a>
+              </MagneticButton>
             </div>
           </div>
 
@@ -149,10 +211,11 @@ export default function Hero() {
           {heroStats.map((stat, i) => {
             const Icon = statIcons[i];
             return (
-              <div
+              <TiltCard
                 key={stat.label}
                 className="glass-card rounded-2xl p-5 text-center group cursor-default"
                 style={{ background: 'var(--glass-card-bg)' }}
+                max={8}
               >
                 <Icon
                   className={`w-5 h-5 mx-auto mb-2 accent-teal transition-transform duration-300 group-hover:scale-125 ${i === 2 ? 'heartbeat' : ''}`}
@@ -166,7 +229,7 @@ export default function Hero() {
                 <div className="text-xs mt-1 uppercase tracking-widest transition-colors duration-300 group-hover:text-teal-500" style={{ color: 'var(--text-muted-2)' }}>
                   {stat.label}
                 </div>
-              </div>
+              </TiltCard>
             );
           })}
         </div>

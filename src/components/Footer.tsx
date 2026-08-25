@@ -33,7 +33,7 @@ export default function Footer() {
           <div ref={brandRef} className="lg:col-span-2">
             <a href="#" className="flex items-center gap-2 mb-6 group">
               <div className="relative w-10 h-10">
-                <div className="absolute inset-0 bg-gradient-to-br from-teal-500 to-sky-400 rounded-xl rotate-45 group-hover:rotate-[135deg] transition-transform duration-500" />
+                <div className="absolute inset-0 bg-teal-500 rounded-xl rotate-45 group-hover:rotate-[135deg] transition-transform duration-500" />
                 <div className="absolute inset-0 flex items-center justify-center"><Sparkles className="w-5 h-5 text-white" /></div>
               </div>
               <span className="text-xl font-bold font-display"><span style={{ color: 'var(--text-primary)' }}>VTECH</span><span className="text-gradient">EDGE</span></span>
