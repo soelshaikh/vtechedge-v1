@@ -37,7 +37,7 @@ function TypewriterWord() {
   }, [displayed, deleting, index]);
 
   return (
-    <span className="text-gradient">
+    <span className="text-gradient" style={{ whiteSpace: 'nowrap' }}>
       {displayed}
       <span
         className="inline-block w-[3px] h-[0.85em] ml-1 align-middle rounded-sm"
@@ -150,10 +150,12 @@ export default function Hero() {
             >
               <span style={{ color: '#ffffff' }}>AI-Powered Solutions</span>
               <br />
-              <span style={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.6em', fontWeight: 600, letterSpacing: '0.02em' }}>
-                Built for{' '}
+              <span style={{ whiteSpace: 'nowrap' }}>
+                <span style={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.6em', fontWeight: 600, letterSpacing: '0.02em' }}>
+                  Built for{' '}
+                </span>
+                <TypewriterWord />
               </span>
-              <TypewriterWord />
             </h1>
 
             {/* ECG accent */}
