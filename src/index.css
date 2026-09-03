@@ -5,75 +5,75 @@
   --font-display: 'Unbounded', ui-sans-serif, system-ui;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
-  /* ── Version 2: remap teal/sky/cyan → green palette (NVIDIA-style) ── */
-  --color-teal-300: #86efac;
-  --color-teal-400: #4ade80;
-  --color-teal-500: #22c55e;
-  --color-teal-600: #16a34a;
-  --color-sky-300:  #bbf7d0;
-  --color-sky-400:  #86efac;
-  --color-sky-500:  #22c55e;
-  --color-sky-600:  #16a34a;
-  --color-cyan-400: #a3e635;
-  --color-cyan-500: #84cc16;
+  /* Brand palette — #01a23c green · #0b131c dark navy */
+  --color-teal-300: #4dce7a;
+  --color-teal-400: #01a23c;
+  --color-teal-500: #017d2e;
+  --color-teal-600: #015c22;
+  --color-sky-300:  #4dce7a;
+  --color-sky-400:  #4dce7a;
+  --color-sky-500:  #01a23c;
+  --color-sky-600:  #017d2e;
+  --color-cyan-400: #4dce7a;
+  --color-cyan-500: #01a23c;
 }
 
-/* ============ DARK THEME — Version 2: NVIDIA Black + Green ============ */
+/* ============ DARK THEME — Navy + Brand Green ============ */
 :root {
-  --bg-base: #080808;
-  --bg-elevated: rgba(14, 14, 14, 0.92);
-  --bg-card: rgba(12, 12, 12, 0.82);
-  --bg-card-hover: rgba(14, 22, 14, 0.92);
+  --bg-base: #0b131c;
+  --bg-elevated: rgba(13, 20, 30, 0.95);
+  --bg-card: rgba(11, 19, 28, 0.85);
+  --bg-card-hover: rgba(14, 24, 36, 0.95);
 
-  --border-subtle: rgba(74, 222, 128, 0.1);
-  --border-card: rgba(74, 222, 128, 0.08);
-  --border-card-hover: rgba(74, 222, 128, 0.4);
+  --border-subtle: rgba(1, 162, 60, 0.12);
+  --border-card: rgba(1, 162, 60, 0.1);
+  --border-card-hover: rgba(1, 162, 60, 0.45);
 
-  --text-primary: #f0fff4;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
-  --text-muted-2: #64748b;
+  --text-primary: #eef2f7;
+  --text-secondary: #c8d8e8;
+  --text-muted: #8fa8c0;
+  --text-muted-2: #6a8099;
 
   --glow-card: 0 2px 16px rgba(0, 0, 0, 0.5), 0 1px 4px rgba(0, 0, 0, 0.4);
-  --glow-card-hover: 0 8px 32px rgba(74, 222, 128, 0.1), 0 4px 12px rgba(0, 0, 0, 0.5);
+  --glow-card-hover: 0 8px 32px rgba(1, 162, 60, 0.1), 0 4px 12px rgba(0, 0, 0, 0.5);
 
-  --tag-bg: rgba(74, 222, 128, 0.1);
-  --tag-border: rgba(74, 222, 128, 0.22);
-  --tag-text: #4ade80;
+  --tag-bg: rgba(1, 162, 60, 0.1);
+  --tag-border: rgba(1, 162, 60, 0.25);
+  --tag-text: #01a23c;
 
-  --icon-bg: rgba(74, 222, 128, 0.12);
+  --icon-bg: rgba(1, 162, 60, 0.12);
   --input-bg: rgba(255, 255, 255, 0.04);
-  --input-border: rgba(74, 222, 128, 0.15);
-  --input-focus-border: rgba(74, 222, 128, 0.5);
+  --input-border: rgba(1, 162, 60, 0.18);
+  --input-focus-border: rgba(1, 162, 60, 0.55);
 
-  --section-dot: rgba(255, 255, 255, 0.14);
-  --section-dot-active: #4ade80;
-  --grid-line: rgba(74, 222, 128, 0.04);
-  --hover-highlight: rgba(74, 222, 128, 0.04);
+  --section-dot: rgba(255, 255, 255, 0.12);
+  --section-dot-active: #01a23c;
+  --grid-line: rgba(1, 162, 60, 0.05);
+  --hover-highlight: rgba(1, 162, 60, 0.05);
 
-  --orb-opacity-1: 0.08;
-  --orb-opacity-2: 0.05;
-  --orb-opacity-3: 0.04;
+  --orb-opacity-1: 0.06;
+  --orb-opacity-2: 0.04;
+  --orb-opacity-3: 0.03;
 
-  --gradient-text: linear-gradient(135deg, #4ade80, #86efac, #22c55e);
-  --gradient-brand: linear-gradient(135deg, #22c55e, #4ade80, #86efac);
-  --gradient-bg: linear-gradient(160deg, #080808 0%, #0a0a0a 55%, #080d08 100%);
+  --gradient-text: linear-gradient(135deg, #01a23c, #4dce7a);
+  --gradient-brand: linear-gradient(135deg, #017d2e, #01a23c, #4dce7a);
+  --gradient-bg: linear-gradient(160deg, #0b131c 0%, #0d1825 55%, #0b1520 100%);
 
-  --glass-bg: rgba(10, 12, 10, 0.85);
-  --glass-card-bg: rgba(12, 14, 12, 0.72);
-  --shadow-glow: rgba(74, 222, 128, 0.1);
+  --glass-bg: rgba(11, 19, 28, 0.88);
+  --glass-card-bg: rgba(13, 21, 31, 0.75);
+  --shadow-glow: rgba(1, 162, 60, 0.08);
 
-  --accent-primary: #4ade80;
-  --accent-secondary: #86efac;
-  --accent-tertiary: #22c55e;
-  --accent-ai: #a3e635;
-  --accent-health: #4ade80;
+  --accent-primary: #01a23c;
+  --accent-secondary: #4dce7a;
+  --accent-tertiary: #017d2e;
+  --accent-ai: #4dce7a;
+  --accent-health: #01a23c;
   --accent-startup: #fda4af;
 
-  --ecg-color: #4ade80;
-  --ecg-glow: rgba(74, 222, 128, 0.42);
-  --bolt-color: #4ade80;
-  --bolt-glow: rgba(74, 222, 128, 0.38);
+  --ecg-color: #01a23c;
+  --ecg-glow: rgba(1, 162, 60, 0.4);
+  --bolt-color: #01a23c;
+  --bolt-glow: rgba(1, 162, 60, 0.35);
 }
 
 /* ============ LIGHT SECTIONS — 35% visual balance ============
@@ -195,7 +195,7 @@ body::after {
 *::-webkit-scrollbar-track { background: transparent; }
 *::-webkit-scrollbar-thumb { background: var(--accent-primary); border-radius: 3px; }
 
-html { scroll-behavior: smooth; font-size: 16px; scrollbar-gutter: stable; background: #0f1525; }
+html { scroll-behavior: smooth; font-size: 16px; scrollbar-gutter: stable; background: #0b131c; }
 
 body {
   margin: 0;
@@ -313,31 +313,12 @@ body {
 }
 @keyframes ecgTravel { 0% { offset-distance: 0%; } 100% { offset-distance: 100%; } }
 
-/* ============ HEARTBEAT — 1–2 ICONS ONLY ============ */
-.heartbeat { animation: heartbeat 1.4s ease-in-out infinite; }
-@keyframes heartbeat {
-  0%, 100% { transform: scale(1); }
-  14% { transform: scale(1.25); }
-  28% { transform: scale(1); }
-  42% { transform: scale(1.15); }
-  56% { transform: scale(1); }
-}
+/* ============ HEARTBEAT — disabled for cleaner look ============ */
+.heartbeat { animation: none; }
 
-/* ============ PULSE RING — BADGE ONLY ============ */
+/* ============ PULSE RING — disabled for cleaner look ============ */
 .pulse-ring { position: relative; }
-.pulse-ring::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  border: 2px solid var(--accent-primary);
-  animation: pulseRing 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  opacity: 0.55;
-}
-@keyframes pulseRing {
-  0% { transform: scale(1); opacity: 0.55; }
-  100% { transform: scale(1.9); opacity: 0; }
-}
+.pulse-ring::after { display: none; }
 
 /* ============ DNA FLOAT — GENTLE ============ */
 .dna-float { animation: dnaFloat 8s ease-in-out infinite; }
@@ -535,9 +516,9 @@ body {
   from { transform: translateX(-50%); }
   to   { transform: translateX(0); }
 }
-.testimonial-row-left      { animation: testimonialLeft  32s linear infinite; }
-.testimonial-row-right     { animation: testimonialRight 26s linear infinite; }
-.testimonial-row-left-slow { animation: testimonialLeft  42s linear infinite; }
+.testimonial-row-left      { animation: testimonialLeft  55s linear infinite; }
+.testimonial-row-right     { animation: testimonialRight 44s linear infinite; }
+.testimonial-row-left-slow { animation: testimonialLeft  70s linear infinite; }
 
 /* Pause on hover */
 .testimonial-row-left:hover,

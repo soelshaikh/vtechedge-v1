@@ -17,7 +17,7 @@ export default function CursorSpotlight() {
     const tick = () => {
       cx += (tx - cx) * 0.08;
       cy += (ty - cy) * 0.08;
-      el.style.background = `radial-gradient(700px circle at ${cx}px ${cy}px, rgba(74,222,128,0.07) 0%, rgba(74,222,128,0.02) 35%, transparent 65%)`;
+      el.style.background = `radial-gradient(700px circle at ${cx}px ${cy}px, rgba(1,162,60,0.06) 0%, rgba(1,162,60,0.02) 35%, transparent 65%)`;
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);

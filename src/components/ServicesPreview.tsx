@@ -115,16 +115,6 @@ export default function ServicesPreview() {
   return (
     <section ref={sectionRef} className="relative py-24 px-4 sm:px-6 lg:px-8 overflow-hidden">
 
-      {/* Ambient glow */}
-      <div className="absolute inset-0 pointer-events-none" aria-hidden>
-        <div
-          className="absolute top-1/2 left-1/4 -translate-y-1/2 rounded-full"
-          style={{
-            width: '600px', height: '600px',
-            background: 'radial-gradient(circle, rgba(74,222,128,0.045) 0%, transparent 70%)',
-          }}
-        />
-      </div>
 
       <div className="max-w-6xl mx-auto relative z-10">
 

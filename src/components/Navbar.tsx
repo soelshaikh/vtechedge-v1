@@ -30,7 +30,7 @@ export default function Navbar() {
               <Sparkles className="w-3.5 h-3.5 text-white" />
             </div>
           </div>
-          <span className="font-extrabold font-display tracking-tight text-lg leading-none">
+          <span className="font-extrabold font-display tracking-tight text-xl leading-none">
             <span style={{ color: '#ffffff' }}>VTECH</span>
             <span className="text-gradient">EDGE</span>
           </span>
@@ -38,12 +38,12 @@ export default function Navbar() {
 
         {/* ── Desktop nav pill — absolutely centered ── */}
         <div
-          className="hidden lg:flex items-center rounded-full px-3 py-1 absolute left-1/2 -translate-x-1/2"
+          className="hidden lg:flex items-center rounded-full px-4 py-2 absolute left-1/2 -translate-x-1/2"
           style={{
             background: 'rgba(6,8,12,0.88)',
             backdropFilter: 'blur(28px)',
             WebkitBackdropFilter: 'blur(28px)',
-            border: '1px solid rgba(74,222,128,0.15)',
+            border: '1px solid rgba(74,222,128,0.18)',
             boxShadow: '0 4px 30px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.05)',
           }}
         >
@@ -53,13 +53,13 @@ export default function Navbar() {
               <Link
                 key={link.name}
                 to={link.href}
-                className="relative px-4 py-2 font-bold rounded-full whitespace-nowrap transition-all duration-200 hover:text-white group"
+                className="relative px-4 py-2.5 font-bold rounded-full whitespace-nowrap transition-all duration-200 hover:text-white group"
                 style={{
-                  color: isActive ? '#ffffff' : 'rgba(255,255,255,0.75)',
-                  fontSize: '0.72rem',
-                  letterSpacing: '0.09em',
+                  color: isActive ? '#ffffff' : 'rgba(255,255,255,0.85)',
+                  fontSize: '0.79rem',
+                  letterSpacing: '0.08em',
                   textTransform: 'uppercase',
-                  background: isActive ? 'rgba(74,222,128,0.1)' : 'transparent',
+                  background: isActive ? 'rgba(74,222,128,0.12)' : 'transparent',
                 }}
               >
                 {link.name}

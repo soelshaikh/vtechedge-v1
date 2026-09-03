@@ -159,13 +159,6 @@ export default function StartupsEcom() {
   return (
     <section ref={sectionRef} id="startups-ecom" className="relative py-24 px-4 sm:px-6 lg:px-8 overflow-hidden">
 
-      {/* Ambient orbs */}
-      <div ref={orb1Ref} className="absolute top-16 left-8 w-96 h-96 rounded-full pointer-events-none select-none"
-        style={{ background: 'radial-gradient(circle, rgba(74,222,128,0.09) 0%, transparent 72%)', filter: 'blur(48px)' }} />
-      <div ref={orb2Ref} className="absolute top-1/2 -right-16 w-[480px] h-[480px] rounded-full pointer-events-none select-none"
-        style={{ background: 'radial-gradient(circle, rgba(34,197,94,0.07) 0%, transparent 70%)', filter: 'blur(64px)' }} />
-      <div ref={orb3Ref} className="absolute bottom-24 left-1/3 w-72 h-72 rounded-full pointer-events-none select-none"
-        style={{ background: 'radial-gradient(circle, rgba(74,222,128,0.06) 0%, transparent 70%)', filter: 'blur(52px)' }} />
 
       <div className="relative z-10 max-w-7xl mx-auto">
         <SectionHeader
